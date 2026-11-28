@@ -110,6 +110,15 @@ Mesmo kit do Medicare, em `public/assets/img/psicologia/`, ligado no bloco `bran
 - **Avatar**: recorte 540 × 540 do rosto na foto (`+315+40` no recorte), sobre `#f5efe6`, em 56/112/168 px.
 - **Ícones**: símbolo (cabeça com ψ) recortado do logo, no mesmo padrão do Medicare (ver abaixo).
 
+## Marca da pediatria (ALLEGRA)
+
+Mesmo kit, em `public/assets/img/pediatria/`, ligado no bloco `brand` de `config/content/pediatria.php`. Originais em `resources/brand/pediatria/` (`hero.png`, `logo.png`).
+
+- **Foto**: pediatra com criança e ursinho (1372 × 1147), larguras 360 a 1260 em WebP e AVIF.
+- **Logo**: alfa < 10% zerado, `-trim`, 44 e 88 px de altura; no `-dark`, só o texto (à direita do símbolo, x ≥ 640 no original recortado) troca o azul-petróleo `#024D51` por `#e3efe7` — o cabelo do menino, do mesmo tom, fica.
+- **Avatar**: rosto da pediatra (`470 × 470+600+45` no original).
+- **Ícones**: coração com as crianças e a cruz, recortado do logo (650 px de largura, sem o pedaço do "A").
+
 **Padrão dos ícones (todos os modelos)**: `favicon.ico` (16/32/48) e `icon-192/512.png` são um quadrado branco com cantos arredondados (raio de 22% do lado, cantos transparentes) e o símbolo ocupando 64% (69% no favicon); `apple-touch-icon.png` (180) e `icon-maskable-512.png` são quadrados opacos, porque o sistema arredonda sozinho, com o símbolo em 65% e 54% (área segura do maskable). PNGs em paleta de 255 cores (`PNG8:`).
 
 ## Criando uma nova landing
