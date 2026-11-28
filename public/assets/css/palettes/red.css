@@ -7,6 +7,9 @@
   --gradC: 199, 53, 90;
   --stroke: rgba(158, 53, 72, 0.24);
   --stroke-soft: rgba(158, 53, 72, 0.17);
+  --surface-rgb: 45, 29, 40;
+  --surface-low-rgb: 34, 22, 30;
+  --surface-deep-rgb: 21, 14, 19;
 }
 
 html[data-theme="light"] body {

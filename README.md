@@ -19,7 +19,7 @@ Copie `.env.example` para `.env` e ajuste:
 - `APP_CONTENT_FILE`: arquivo de conteúdo em `config/content/` sem a extensão `.php`; use `landing` para uma landing por repositório.
 - `APP_CANONICAL_URL`: URL pública canônica da landing, com domínio e subcaminho; quando vazio, o app deriva do host da requisição.
 - `APP_BASE`: subcaminho de publicação, por exemplo `/medico`, `/pediatria` ou `/odontologia`.
-- `APP_PALETTE`: paleta padrão da landing (`blue`, `red`, `emerald`, `amber` ou `violet`).
+- `APP_PALETTE`: paleta padrão da landing (`blue`, `red`, `emerald`, `amber` ou `violet`). Cada paleta (`public/assets/css/palettes/*.css`) define, para o tema escuro, o fundo (`--bg0/1/2`), os destaques (`--gradA/B/C`), as bordas e o tom das superfícies (`--surface-rgb`, `--surface-low-rgb`, `--surface-deep-rgb`), do qual saem navbar, cards, vidro, pílulas e rodapé. Os blocos `html[data-niche=…]` do `landing.css` cuidam só de fontes e detalhes do nicho, nunca dessas cores.
 - `APP_SHOW_PALETTE_SELECTOR`: use `true` em catálogo/demo para mostrar o seletor de cores; mantenha `false` na landing final.
 - `FACEBOOK_URL`: link oficial do Facebook.
 - `APP_WHATSAPP_NUMBER` e `APP_WHATSAPP_MESSAGE`: número e mensagem inicial usados para gerar o link oficial de WhatsApp.

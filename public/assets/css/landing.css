@@ -2,10 +2,15 @@
   --bg0: #0b1730;
   --bg1: #112444;
   --bg2: #1a315b;
-  --card: rgba(18, 38, 74, 0.66);
-  --card-strong: rgba(20, 43, 82, 0.84);
-  --surface-thin: rgba(20, 42, 80, 0.52);
-  --surface-strong: rgba(21, 45, 86, 0.76);
+  /* Tom das superfícies no tema escuro (navbar, cards, vidro, rodapé). Cada paleta
+     redefine os três a partir do próprio fundo; aqui fica o azul, usado sem paleta. */
+  --surface-rgb: 20, 42, 80;
+  --surface-low-rgb: 14, 31, 60;
+  --surface-deep-rgb: 8, 20, 40;
+  --card: rgba(var(--surface-rgb), 0.66);
+  --card-strong: rgba(var(--surface-rgb), 0.84);
+  --surface-thin: rgba(var(--surface-rgb), 0.52);
+  --surface-strong: rgba(var(--surface-rgb), 0.76);
   --stroke: rgba(109, 203, 255, 0.28);
   --stroke-soft: rgba(109, 203, 255, 0.18);
   --text: rgba(232, 245, 255, 0.97);
@@ -22,16 +27,16 @@
   --grid-opacity: 0.07;
   --body-accent-mask: radial-gradient(circle at center, black 35%, transparent 100%);
   --body-overlay: none;
-  --nav-glass-bg: rgba(18, 38, 72, 0.76);
-  --nav-control-bg: rgba(24, 46, 84, 0.64);
-  --hero-badge-bg: rgba(7, 20, 40, 0.58);
-  --pill-bg: rgba(8, 20, 40, 0.66);
-  --steps-bg: rgba(7, 19, 39, 0.66);
-  --glass-bg-start: rgba(20, 42, 80, 0.78);
-  --glass-bg-end: rgba(16, 35, 68, 0.86);
-  --footer-bg-start: rgba(17, 36, 68, 0.86);
-  --footer-bg-end: rgba(13, 29, 56, 0.93);
-  --section-divider-mid: rgba(109, 203, 255, 0.35);
+  --nav-glass-bg: rgba(var(--surface-rgb), 0.76);
+  --nav-control-bg: rgba(var(--surface-rgb), 0.64);
+  --hero-badge-bg: rgba(var(--surface-deep-rgb), 0.58);
+  --pill-bg: rgba(var(--surface-deep-rgb), 0.66);
+  --steps-bg: rgba(var(--surface-deep-rgb), 0.66);
+  --glass-bg-start: rgba(var(--surface-rgb), 0.78);
+  --glass-bg-end: rgba(var(--surface-low-rgb), 0.86);
+  --footer-bg-start: rgba(var(--surface-rgb), 0.86);
+  --footer-bg-end: rgba(var(--surface-low-rgb), 0.93);
+  --section-divider-mid: rgba(var(--gradA), 0.35);
   --hero-image-radius: 18px;
   --hero-image-border: 1px solid var(--stroke-soft);
   --hero-image-filter: none;
@@ -41,7 +46,7 @@
   --r2: 12px;
   --shadow-lg: 0 24px 60px rgba(2, 10, 26, 0.36);
   --shadow-card-soft: 0 14px 30px rgba(2, 10, 26, 0.24);
-  --glow-sm: 0 0 0 1px rgba(79, 195, 255, 0.2), 0 0 24px rgba(39, 175, 255, 0.18);
+  --glow-sm: 0 0 0 1px rgba(var(--gradA), 0.2), 0 0 24px rgba(var(--gradB), 0.18);
   --glow-feature: 0 0 0 1px rgba(var(--gradA), 0.36), 0 0 22px rgba(var(--gradB), 0.2);
   --glow-docs: 0 0 0 1px rgba(var(--gradB), 0.34), 0 0 16px rgba(var(--gradC), 0.14);
   --glow-proof: 0 0 0 1px rgba(var(--gradA), 0.24), 0 0 14px rgba(var(--gradA), 0.14);
@@ -86,16 +91,6 @@ html[data-niche="estetica"] {
     radial-gradient(circle at 18% 16%, rgba(255, 236, 242, 0.15), transparent 26%),
     radial-gradient(circle at 82% 24%, rgba(245, 212, 255, 0.12), transparent 24%),
     linear-gradient(180deg, rgba(22, 14, 34, 0.1), transparent 38%);
-  --nav-glass-bg: rgba(31, 22, 45, 0.7);
-  --nav-control-bg: rgba(39, 28, 54, 0.66);
-  --hero-badge-bg: rgba(33, 22, 50, 0.62);
-  --pill-bg: rgba(34, 22, 50, 0.68);
-  --steps-bg: rgba(34, 22, 49, 0.72);
-  --glass-bg-start: rgba(38, 26, 56, 0.78);
-  --glass-bg-end: rgba(28, 18, 43, 0.88);
-  --footer-bg-start: rgba(28, 18, 43, 0.88);
-  --footer-bg-end: rgba(22, 14, 34, 0.95);
-  --section-divider-mid: rgba(216, 176, 255, 0.32);
   --hero-image-radius: 26px;
   --hero-image-filter: saturate(1.04) contrast(1.02);
 }
@@ -111,16 +106,6 @@ html[data-niche="psicologia"] {
     radial-gradient(circle at 16% 18%, rgba(255, 228, 171, 0.12), transparent 26%),
     radial-gradient(circle at 82% 28%, rgba(230, 173, 88, 0.1), transparent 24%),
     linear-gradient(180deg, rgba(38, 26, 11, 0.12), transparent 42%);
-  --nav-glass-bg: rgba(42, 31, 20, 0.72);
-  --nav-control-bg: rgba(52, 39, 25, 0.66);
-  --hero-badge-bg: rgba(46, 34, 20, 0.62);
-  --pill-bg: rgba(46, 34, 20, 0.68);
-  --steps-bg: rgba(45, 34, 20, 0.72);
-  --glass-bg-start: rgba(50, 37, 22, 0.76);
-  --glass-bg-end: rgba(36, 26, 15, 0.88);
-  --footer-bg-start: rgba(40, 29, 18, 0.88);
-  --footer-bg-end: rgba(31, 23, 14, 0.95);
-  --section-divider-mid: rgba(255, 204, 118, 0.3);
   --hero-image-radius: 22px;
   --hero-image-filter: saturate(0.98) contrast(1.01) brightness(0.99);
 }
@@ -288,7 +273,7 @@ pre,
   padding: 0.2rem 0.3rem;
   border-radius: 999px;
   border: 1px solid var(--stroke-soft);
-  background: rgba(9, 20, 40, 0.5);
+  background: rgba(var(--surface-deep-rgb), 0.5);
 }
 
 .palette-dot {
@@ -339,7 +324,7 @@ pre,
   padding: 0.48rem 0.8rem;
   border-radius: 999px;
   border: 1px solid var(--stroke-soft);
-  background: rgba(9, 20, 40, 0.72);
+  background: rgba(var(--surface-deep-rgb), 0.72);
   color: var(--text);
   font-size: 0.74rem;
   letter-spacing: 0.06em;
@@ -355,7 +340,7 @@ pre,
   padding: 0.4rem 0.36rem;
   border-radius: 999px;
   border: 1px solid var(--stroke-soft);
-  background: rgba(9, 20, 40, 0.66);
+  background: rgba(var(--surface-deep-rgb), 0.66);
   box-shadow: 0 12px 28px rgba(0, 8, 20, 0.36);
 }
 
@@ -532,13 +517,13 @@ pre,
 .btn-outline-light {
   color: var(--text);
   border: 1px solid var(--stroke);
-  background: rgba(11, 23, 45, 0.44);
+  background: rgba(var(--surface-low-rgb), 0.44);
 }
 
 .btn-outline-light:hover {
   color: var(--text);
   border-color: rgba(var(--gradA), 0.54);
-  background: rgba(17, 36, 69, 0.72);
+  background: rgba(var(--surface-rgb), 0.72);
 }
 
 .text-bg-primary-subtle {
