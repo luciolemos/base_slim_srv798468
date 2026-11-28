@@ -3,6 +3,63 @@
 declare(strict_types=1);
 
 return [
+    // Marca ALLEGRA (demonstração). Originais em resources/brand/pediatria/.
+    'brand' => [
+        'logo' => [
+            'src' => 'assets/img/pediatria/logo.webp',
+            'src_2x' => 'assets/img/pediatria/logo@2x.webp',
+            'dark_src' => 'assets/img/pediatria/logo-dark.webp',
+            'dark_src_2x' => 'assets/img/pediatria/logo-dark@2x.webp',
+            'width' => 143,
+            'height' => 44,
+        ],
+        // Foto do topo (recorte com fundo transparente). Substitui hero.image.
+        'hero_image' => [
+            'src' => 'assets/img/pediatria/foto-540.webp',
+            'avif_sources' => [
+                ['path' => 'assets/img/pediatria/foto-360.avif', 'width' => 360],
+                ['path' => 'assets/img/pediatria/foto-540.avif', 'width' => 540],
+                ['path' => 'assets/img/pediatria/foto-720.avif', 'width' => 720],
+                ['path' => 'assets/img/pediatria/foto-900.avif', 'width' => 900],
+                ['path' => 'assets/img/pediatria/foto-1080.avif', 'width' => 1080],
+                ['path' => 'assets/img/pediatria/foto-1260.avif', 'width' => 1260],
+            ],
+            'sources' => [
+                ['path' => 'assets/img/pediatria/foto-360.webp', 'width' => 360],
+                ['path' => 'assets/img/pediatria/foto-540.webp', 'width' => 540],
+                ['path' => 'assets/img/pediatria/foto-720.webp', 'width' => 720],
+                ['path' => 'assets/img/pediatria/foto-900.webp', 'width' => 900],
+                ['path' => 'assets/img/pediatria/foto-1080.webp', 'width' => 1080],
+                ['path' => 'assets/img/pediatria/foto-1260.webp', 'width' => 1260],
+            ],
+            'sizes' => '(max-width: 575.98px) 92vw, 540px',
+            'width' => 1260,
+            'height' => 1053,
+            'alt' => 'Pediatra sorridente abraçando uma criança que segura um ursinho de pelúcia',
+            'cutout' => true,
+        ],
+        // Rosto da mesma pediatra, para o cartão de prova social do topo.
+        'proof_avatar' => [
+            'src' => 'assets/img/pediatria/avatar-56.webp',
+            'sources' => [
+                ['path' => 'assets/img/pediatria/avatar-56.webp', 'width' => 56],
+                ['path' => 'assets/img/pediatria/avatar-112.webp', 'width' => 112],
+                ['path' => 'assets/img/pediatria/avatar-168.webp', 'width' => 168],
+            ],
+            'sizes' => '56px',
+            'width' => 56,
+            'height' => 56,
+        ],
+        // Favicon e ícones de atalho (coração com as crianças sobre fundo branco).
+        'icons' => [
+            'ico' => 'assets/img/pediatria/icons/favicon.ico',
+            'png_192' => 'assets/img/pediatria/icons/icon-192.png',
+            'apple_touch' => 'assets/img/pediatria/icons/apple-touch-icon.png',
+            'manifest' => 'assets/img/pediatria/icons/site.webmanifest',
+        ],
+        // Logo usado nos dados estruturados (JSON-LD) no lugar de seo.schema.logo.
+        'schema_logo' => 'assets/img/pediatria/logo-600.png',
+    ],
     'seo' => [
         'title' => 'Clínica Pediátrica | Consulta infantil com hora marcada',
         'description' => 'Pediatria com consultas infantis, puericultura, acompanhamento do desenvolvimento e orientação clara para responsáveis.',
