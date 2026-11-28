@@ -69,7 +69,8 @@ final class FakeMailer implements MailerInterface
         string $requestId,
         string $submittedAt,
         array $data,
-        string $origin
+        string $origin,
+        array $context = []
     ): string {
         return "Text body – {$requestId}";
     }
@@ -80,7 +81,8 @@ final class FakeMailer implements MailerInterface
         string $submittedAt,
         array $data,
         string $origin,
-        string $brandName
+        string $brandName,
+        array $context = []
     ): string {
         return "<p>HTML body – {$requestId}</p>";
     }

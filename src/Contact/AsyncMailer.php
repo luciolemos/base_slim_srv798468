@@ -68,9 +68,10 @@ final class AsyncMailer implements MailerInterface
         string $requestId,
         string $submittedAt,
         array $data,
-        string $origin
+        string $origin,
+        array $context = []
     ): string {
-        return $this->inner->buildTextBody($eventId, $requestId, $submittedAt, $data, $origin);
+        return $this->inner->buildTextBody($eventId, $requestId, $submittedAt, $data, $origin, $context);
     }
 
     public function buildHtmlBody(
@@ -79,8 +80,9 @@ final class AsyncMailer implements MailerInterface
         string $submittedAt,
         array $data,
         string $origin,
-        string $brandName
+        string $brandName,
+        array $context = []
     ): string {
-        return $this->inner->buildHtmlBody($eventId, $requestId, $submittedAt, $data, $origin, $brandName);
+        return $this->inner->buildHtmlBody($eventId, $requestId, $submittedAt, $data, $origin, $brandName, $context);
     }
 }

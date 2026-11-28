@@ -196,9 +196,11 @@ final class HomeController
 
         $submittedAt = date('d/m/Y H:i:s');
         $origin      = $this->resolveOrigin();
-        $subject     = $this->brandName() . ' | Nova solicitação de agendamento - Protocolo ' . $requestId;
-        $textBody    = $this->mailer->buildTextBody($eventId, $requestId, $submittedAt, $data, $origin);
-        $htmlBody    = $this->mailer->buildHtmlBody($eventId, $requestId, $submittedAt, $data, $origin, $this->brandName());
+        $emailContext = $this->emailContext($origin);
+        $subject     = ($emailContext['demo'] ? '[Demonstração] ' : '')
+            . $this->brandName() . ' | Nova solicitação de agendamento - Protocolo ' . $requestId;
+        $textBody    = $this->mailer->buildTextBody($eventId, $requestId, $submittedAt, $data, $origin, $emailContext);
+        $htmlBody    = $this->mailer->buildHtmlBody($eventId, $requestId, $submittedAt, $data, $origin, $this->brandName(), $emailContext);
         $from        = $this->mailer->resolveFromAddress();
         $replyTo     = ($data['email'] !== '' && filter_var($data['email'], FILTER_VALIDATE_EMAIL))
             ? $data['email']
@@ -430,6 +432,25 @@ final class HomeController
         } catch (\Throwable $e) {
             return $prefix . '-' . date('Ymd') . '-' . strtoupper(substr(sha1((string) microtime(true)), 0, 4));
         }
+    }
+
+    /**
+     * Contexto do e-mail de agendamento: mesmos rótulos do formulário do nicho e
+     * marcação de demonstração (APP_NOINDEX), para o e-mail dizer de onde veio o contato.
+     *
+     * @return array{brand: string, site: string, demo: bool, message_label: string, optional_label: string}
+     */
+    private function emailContext(string $origin): array
+    {
+        $fields = $this->landingContent()['form']['fields'] ?? [];
+
+        return [
+            'brand' => $this->brandName(),
+            'site' => (string) (parse_url($origin, PHP_URL_HOST) ?: $origin),
+            'demo' => (bool) ($this->config['noindex'] ?? false),
+            'message_label' => (string) ($fields['message_label'] ?? 'Motivo da consulta'),
+            'optional_label' => (string) ($fields['optional_label'] ?? 'Convênio / observações'),
+        ];
     }
 
     private function brandName(): string

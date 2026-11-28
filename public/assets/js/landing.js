@@ -402,7 +402,35 @@
       formStatusLiveRegion.textContent = text;
     };
 
-    const normalizeDigits = (value) => value.replace(/\D/g, "").slice(0, 11);
+    // Aviso visível (o leadFormStatus é só para leitores de tela).
+    const formErrorBox = document.getElementById("leadFormError");
+    const showFormError = (text) => {
+      if (!formErrorBox) return;
+      formErrorBox.textContent = text + " ";
+      const whatsapp = document.querySelector(".whatsapp-float[href]");
+      if (whatsapp) {
+        const link = document.createElement("a");
+        link.href = whatsapp.getAttribute("href");
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.className = "alert-link";
+        link.textContent = "Falar pelo WhatsApp";
+        formErrorBox.appendChild(link);
+      }
+      formErrorBox.classList.remove("d-none");
+    };
+    const hideFormError = () => {
+      if (formErrorBox) formErrorBox.classList.add("d-none");
+    };
+
+    // Aceita o número digitado com +55 ou 0 na frente: antes, o corte em 11 dígitos
+    // jogava fora o fim do número (5584996360721 virava (55) 84996-3607).
+    const normalizeDigits = (value) => {
+      let digits = value.replace(/\D/g, "");
+      if (digits.length > 11 && digits.startsWith("55")) digits = digits.slice(2);
+      if (digits.length > 10 && digits.startsWith("0")) digits = digits.replace(/^0+/, "");
+      return digits.slice(0, 11);
+    };
     const formatBrazilianPhone = (value) => {
       const digits = normalizeDigits(value);
       if (!digits) return "";
@@ -495,12 +523,17 @@
         return Promise.reject(new Error("recaptcha_unavailable"));
       }
 
-      return loadRecaptcha().then((grecaptcha) => {
+      // Com ação ou chave inválida, o Google pode não responder nunca: limite de 10 s.
+      const timeout = new Promise((_, reject) => {
+        window.setTimeout(() => reject(new Error("recaptcha_timeout")), 10000);
+      });
+      const run = loadRecaptcha().then((grecaptcha) => {
         if (typeof grecaptcha.execute !== "function") {
           throw new Error("recaptcha_unavailable");
         }
         return grecaptcha.execute(siteKey, { action });
       });
+      return Promise.race([run, timeout]);
     };
 
     // Pré-carrega o reCAPTCHA quando o formulário está perto de aparecer ou recebe foco,
@@ -540,6 +573,7 @@
 
       if (recaptchaTokenInput) {
         event.preventDefault();
+        hideFormError();
         if (submitButton) submitButton.disabled = true;
         setFormStatus("Validando segurança do formulário.");
 
@@ -552,6 +586,7 @@
           .catch(() => {
             if (submitButton) submitButton.disabled = false;
             setFormStatus("Não foi possível validar o reCAPTCHA. Atualize a página e tente novamente.");
+            showFormError("Não conseguimos enviar sua solicitação agora. Atualize a página e tente de novo, ou fale com a gente pelo WhatsApp.");
             emitAnalyticsEvent("lead_form_recaptcha_error", {
               current_step: currentStep
             });
