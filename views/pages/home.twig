@@ -542,6 +542,8 @@
             </button>
           </div>
         </div>
+        {# Aviso visível quando o envio não consegue sair (ex.: reCAPTCHA bloqueado); preenchido pelo landing.js. #}
+        <div class="alert alert-warning mt-3 mb-0 d-none" id="leadFormError" role="alert"></div>
         {% if form.privacy_note|default('') %}
         <p class="privacy-disclosure mb-0">
           {{ form.privacy_note }} <a href="{{ base_url }}/privacidade">Política de privacidade</a>.

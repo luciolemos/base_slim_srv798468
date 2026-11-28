@@ -133,26 +133,41 @@ final class ContactMailer implements MailerInterface
         string $requestId,
         string $submittedAt,
         array $data,
-        string $origin
+        string $origin,
+        array $context = []
     ): string {
+        $c = $this->context($context, $origin, (string) ($this->config['app_name'] ?? ''));
+        $optional = trim((string) ($data['empresa'] ?? ''));
+        $email = trim((string) ($data['email'] ?? ''));
+
         $lines = [
-            'NOVA SOLICITAÇÃO DE AGENDAMENTO',
-            str_repeat('=', 34),
-            'Protocolo: ' . $requestId,
-            'ID do evento: ' . $eventId,
-            'Data/Hora: ' . $submittedAt,
-            'Origem: ' . $origin,
-            '',
-            'DADOS DE CONTATO',
-            '- Nome: ' . $data['nome'],
-            '- Telefone/WhatsApp: ' . $data['telefone'],
-            '- Email: ' . ($data['email'] !== '' ? $data['email'] : '-'),
-            '- Convênio/Observações: ' . ($data['empresa'] !== '' ? $data['empresa'] : '-'),
-            '',
-            'MOTIVO DA CONSULTA',
-            str_repeat('-', 34),
-            $data['mensagem'],
+            mb_strtoupper($c['brand']) . ' — NOVA SOLICITAÇÃO DE AGENDAMENTO',
+            str_repeat('=', 48),
         ];
+        if ($c['demo']) {
+            $lines[] = 'DEMONSTRAÇÃO NATALCODE: contato enviado pela demo ' . $c['site'] . '.';
+            $lines[] = 'Quem preencheu testou o modelo de site e pode ser um cliente em potencial.';
+            $lines[] = '';
+        }
+        array_push(
+            $lines,
+            'Protocolo: ' . $requestId,
+            'Recebido em: ' . $submittedAt,
+            'Site: ' . $c['site'],
+            '',
+            'CONTATO',
+            '- Nome: ' . (string) ($data['nome'] ?? '-'),
+            '- Telefone/WhatsApp: ' . $this->formatPhone((string) ($data['telefone'] ?? '')),
+            '- E-mail: ' . ($email !== '' ? $email : '-'),
+            '- ' . $c['optional_label'] . ': ' . ($optional !== '' ? $optional : '-'),
+            '',
+            mb_strtoupper($c['message_label']),
+            str_repeat('-', 48),
+            (string) ($data['mensagem'] ?? ''),
+            '',
+            str_repeat('-', 48),
+            'ID técnico: ' . $eventId,
+        );
 
         return implode("\n", $lines);
     }
@@ -163,88 +178,138 @@ final class ContactMailer implements MailerInterface
         string $submittedAt,
         array $data,
         string $origin,
-        string $brandName
+        string $brandName,
+        array $context = []
     ): string {
-        $name           = htmlspecialchars((string) ($data['nome'] ?? '-'), ENT_QUOTES, 'UTF-8');
-        $phone          = htmlspecialchars((string) ($data['telefone'] ?? '-'), ENT_QUOTES, 'UTF-8');
-        $email          = htmlspecialchars((string) (($data['email'] ?? '') !== '' ? $data['email'] : '-'), ENT_QUOTES, 'UTF-8');
-        $notes          = htmlspecialchars((string) (($data['empresa'] ?? '') !== '' ? $data['empresa'] : '-'), ENT_QUOTES, 'UTF-8');
-        $message        = nl2br(htmlspecialchars((string) ($data['mensagem'] ?? ''), ENT_QUOTES, 'UTF-8'));
-        $safeEventId    = htmlspecialchars($eventId, ENT_QUOTES, 'UTF-8');
-        $safeRequestId  = htmlspecialchars($requestId, ENT_QUOTES, 'UTF-8');
-        $safeSubmittedAt = htmlspecialchars($submittedAt, ENT_QUOTES, 'UTF-8');
-        $safeOrigin     = htmlspecialchars($origin, ENT_QUOTES, 'UTF-8');
-        $safeBrandName  = htmlspecialchars($brandName, ENT_QUOTES, 'UTF-8');
+        $c = $this->context($context, $origin, $brandName);
+        $e = static fn (string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 
-        $normalizedWhatsapp = $this->normalizeWhatsappNumber((string) ($data['telefone'] ?? ''));
-        $whatsMessage = rawurlencode('Olá! Recebemos sua solicitação de agendamento. Protocolo: ' . $requestId . '. Vamos continuar por aqui.');
-        $whatsHref    = $normalizedWhatsapp !== null ? 'https://wa.me/' . $normalizedWhatsapp . '?text=' . $whatsMessage : '#';
-        $safeWhatsHref = htmlspecialchars($whatsHref, ENT_QUOTES, 'UTF-8');
-        $safeReplyHref = htmlspecialchars('mailto:' . (($data['email'] ?? '') !== '' ? $data['email'] : ''), ENT_QUOTES, 'UTF-8');
+        $email    = trim((string) ($data['email'] ?? ''));
+        $optional = trim((string) ($data['empresa'] ?? ''));
+        $name     = $e((string) ($data['nome'] ?? '-'));
+        $phone    = $e($this->formatPhone((string) ($data['telefone'] ?? '')));
+        $message  = nl2br($e((string) ($data['mensagem'] ?? '')));
+
+        $whatsNumber = $this->normalizeWhatsappNumber((string) ($data['telefone'] ?? ''));
+        $whatsText = $c['demo']
+            ? 'Olá! Aqui é da NatalCode. Vi que você testou a demonstração ' . $c['site'] . ' (protocolo ' . $requestId . '). Posso te ajudar com um site assim?'
+            : 'Olá! Recebemos sua solicitação de agendamento (protocolo ' . $requestId . '). Vamos continuar por aqui.';
+        $whatsHref = $whatsNumber !== null ? 'https://wa.me/' . $whatsNumber . '?text=' . rawurlencode($whatsText) : '';
+        $replyHref = $email !== ''
+            ? 'mailto:' . $email . '?subject=' . rawurlencode('Re: ' . $c['brand'] . ' — protocolo ' . $requestId)
+            : '';
+
+        $row = static fn (string $label, string $value): string => <<<HTML
+          <tr>
+            <td style="padding:10px 14px 10px 0;border-bottom:1px solid #eef0f3;vertical-align:top;width:40%;font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;">{$label}</td>
+            <td style="padding:10px 0;border-bottom:1px solid #eef0f3;vertical-align:top;font-size:15px;line-height:1.45;color:#111827;word-break:break-word;">{$value}</td>
+          </tr>
+HTML;
+
+        $rows = $row('Nome', $name)
+            . $row('Telefone/WhatsApp', $phone)
+            . $row('E-mail', $email !== '' ? $e($email) : '-')
+            . $row($e($c['optional_label']), $optional !== '' ? $e($optional) : '-');
+
+        $demoBanner = $c['demo'] ? <<<HTML
+        <div style="margin:0 0 16px;padding:12px 14px;border:1px solid #fcd34d;border-radius:8px;background:#fffbeb;color:#78350f;font-size:13px;line-height:1.5;">
+          <strong>Demonstração NatalCode.</strong> Contato enviado pela demo {$e($c['site'])}: quem preencheu testou o modelo de site e pode ser um cliente em potencial.
+        </div>
+HTML : '';
+
+        $buttons = '';
+        if ($replyHref !== '') {
+            $buttons .= '<td style="padding:0 6px 0 0;"><a href="' . $e($replyHref) . '" style="display:block;padding:12px 14px;background:#111827;color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;text-align:center;">Responder por e-mail</a></td>';
+        }
+        if ($whatsHref !== '') {
+            $buttons .= '<td style="padding:0 0 0 6px;"><a href="' . $e($whatsHref) . '" style="display:block;padding:12px 14px;background:#16a34a;color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;text-align:center;">Abrir WhatsApp</a></td>';
+        }
+        $buttonsTable = $buttons !== ''
+            ? '<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin-top:18px;border-collapse:collapse;"><tr>' . $buttons . '</tr></table>'
+            : '';
+
+        $brand = $e($c['brand']);
+        $site = $e($c['site']);
+        $messageLabel = $e($c['message_label']);
 
         return <<<HTML
-<div style="background:#f6f8fb;padding:16px;font-family:Arial,sans-serif;color:#111827;">
-  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
+<div style="background:#f4f5f7;padding:16px;font-family:Arial,Helvetica,sans-serif;color:#111827;">
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
     <tr>
-      <td style="padding:16px;background:#ffffff;color:#111827;border-bottom:1px solid #e5e7eb;">
-        <div style="font-size:20px;line-height:1.3;font-weight:800;">{$safeBrandName}</div>
-        <div style="font-size:18px;line-height:1.3;font-weight:700;margin-top:8px;">Nova solicitação de agendamento</div>
-        <div style="font-size:13px;color:#4b5563;margin-top:4px;">Contato recebido pelo site da clínica</div>
+      <td style="padding:18px 20px;border-bottom:1px solid #e5e7eb;">
+        <div style="font-size:13px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;">{$brand}</div>
+        <div style="font-size:20px;line-height:1.3;font-weight:800;margin-top:4px;">Nova solicitação de agendamento</div>
+        <div style="margin-top:10px;font-size:13px;color:#4b5563;line-height:1.5;">
+          <span style="display:inline-block;padding:2px 8px;border:1px solid #d1d5db;border-radius:999px;background:#f3f4f6;color:#111827;font-family:Consolas,'Courier New',monospace;font-size:12px;">{$e($requestId)}</span>
+          &nbsp;{$e($submittedAt)} · {$site}
+        </div>
       </td>
     </tr>
-
     <tr>
-      <td style="padding:16px;">
-        <div style="font-size:13px;color:#4b5563;margin-bottom:14px;line-height:1.45;">
-          <strong>Protocolo:</strong>
-          <span style="display:inline-block;padding:3px 8px;border:1px solid #d1d5db;border-radius:999px;background:#f3f4f6;color:#111827;font-family:Consolas,'Courier New',monospace;font-size:12px;">{$safeRequestId}</span><br>
-          <strong>ID:</strong> {$safeEventId}<br>
-          <strong>Data/Hora:</strong> {$safeSubmittedAt}<br>
-          <strong>Origem:</strong> {$safeOrigin}
-        </div>
-
-        <div style="margin-bottom:12px;padding:12px;border:1px solid #eef2f7;border-radius:8px;background:#ffffff;">
-          <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;">Nome</div>
-          <div style="font-size:15px;line-height:1.4;">{$name}</div>
-        </div>
-
-        <div style="margin-bottom:12px;padding:12px;border:1px solid #eef2f7;border-radius:8px;background:#ffffff;">
-          <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;">Telefone/WhatsApp</div>
-          <div style="font-size:15px;line-height:1.4;">{$phone}</div>
-        </div>
-
-        <div style="margin-bottom:12px;padding:12px;border:1px solid #eef2f7;border-radius:8px;background:#ffffff;">
-          <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;">Email</div>
-          <div style="font-size:15px;line-height:1.4;word-break:break-word;">{$email}</div>
-        </div>
-
-        <div style="margin-bottom:16px;padding:12px;border:1px solid #eef2f7;border-radius:8px;background:#ffffff;">
-          <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;">Convênio/Observações</div>
-          <div style="font-size:15px;line-height:1.4;">{$notes}</div>
-        </div>
-
-        <div style="font-size:14px;font-weight:700;margin-bottom:8px;">Motivo da consulta</div>
-        <div style="padding:12px;border:1px solid #e5e7eb;border-radius:8px;background:#f8fafc;line-height:1.6;font-size:14px;word-break:break-word;">
-          {$message}
-        </div>
-
-        <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin-top:16px;border-collapse:collapse;">
-          <tr>
-            <td style="padding:0 0 10px 0;">
-              <a href="{$safeReplyHref}" style="display:block;width:100%;box-sizing:border-box;padding:12px 14px;background:#111827;color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;text-align:center;">Responder por email</a>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:0;">
-              <a href="{$safeWhatsHref}" style="display:block;width:100%;box-sizing:border-box;padding:12px 14px;background:#16a34a;color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;text-align:center;">Abrir WhatsApp</a>
-            </td>
-          </tr>
+      <td style="padding:18px 20px;">
+{$demoBanner}
+        <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;">
+{$rows}
         </table>
+
+        <div style="margin-top:18px;font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;">{$messageLabel}</div>
+        <div style="margin-top:6px;padding:12px 14px;border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb;line-height:1.6;font-size:15px;word-break:break-word;">{$message}</div>
+
+        {$buttonsTable}
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:12px 20px;border-top:1px solid #eef0f3;font-size:11px;color:#9ca3af;line-height:1.5;">
+        Enviado pelo formulário de {$site} · ID técnico {$e($eventId)}
       </td>
     </tr>
   </table>
 </div>
 HTML;
+    }
+
+    /**
+     * Rótulos, marca e site do e-mail. Os rótulos vêm do formulário do nicho
+     * (form.fields em config/content), para o e-mail usar os mesmos nomes da página.
+     *
+     * @return array{brand: string, site: string, demo: bool, message_label: string, optional_label: string}
+     */
+    private function context(array $context, string $origin, string $fallbackBrand): array
+    {
+        $site = (string) ($context['site'] ?? '');
+        if ($site === '') {
+            $site = (string) (parse_url($origin, PHP_URL_HOST) ?: $origin);
+        }
+        $brand = trim((string) ($context['brand'] ?? '')) ?: trim($fallbackBrand) ?: 'Clínica';
+        $optionalLabel = trim(str_replace(' / ', '/', (string) ($context['optional_label'] ?? ''))) ?: 'Observações';
+
+        return [
+            'brand' => $brand,
+            'site' => $site,
+            'demo' => (bool) ($context['demo'] ?? false),
+            'message_label' => trim((string) ($context['message_label'] ?? '')) ?: 'Mensagem',
+            'optional_label' => $optionalLabel,
+        ];
+    }
+
+    /**
+     * Telefone legível: +55 (84) 99636-0721. Aceita o número com ou sem o código do país.
+     */
+    public function formatPhone(string $raw): string
+    {
+        $digits = preg_replace('/\D+/', '', $raw) ?? '';
+        if (strlen($digits) >= 12 && str_starts_with($digits, '55')) {
+            $digits = substr($digits, 2);
+        }
+        $digits = ltrim($digits, '0');
+        if (strlen($digits) === 11) {
+            return sprintf('+55 (%s) %s-%s', substr($digits, 0, 2), substr($digits, 2, 5), substr($digits, 7));
+        }
+        if (strlen($digits) === 10) {
+            return sprintf('+55 (%s) %s-%s', substr($digits, 0, 2), substr($digits, 2, 4), substr($digits, 6));
+        }
+
+        return trim($raw) !== '' ? trim($raw) : '-';
     }
 
     private function normalizeWhatsappNumber(string $rawPhone): ?string

@@ -25,12 +25,19 @@ interface MailerInterface
 
     public function resolveFromAddress(): string;
 
+    /**
+     * $context (opcional): brand, site, demo (bool), message_label, optional_label —
+     * rótulos iguais aos do formulário do nicho; demo marca contatos vindos de uma demonstração.
+     *
+     * @param array{brand?: string, site?: string, demo?: bool, message_label?: string, optional_label?: string} $context
+     */
     public function buildTextBody(
         string $eventId,
         string $requestId,
         string $submittedAt,
         array $data,
-        string $origin
+        string $origin,
+        array $context = []
     ): string;
 
     public function buildHtmlBody(
@@ -39,6 +46,7 @@ interface MailerInterface
         string $submittedAt,
         array $data,
         string $origin,
-        string $brandName
+        string $brandName,
+        array $context = []
     ): string;
 }
