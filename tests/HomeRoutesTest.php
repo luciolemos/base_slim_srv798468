@@ -51,7 +51,7 @@ final class HomeRoutesTest extends TestCase
     {
         $app = TestAppFactory::create([
             'base_url' => '',
-            'landing_content' => \App\Core\LandingContent::load(dirname(__DIR__), 'pediatria', 'pediatria'),
+            'landing_content' => \App\Core\LandingContent::load(dirname(__DIR__), 'nutricao', 'nutricao'),
         ]);
 
         $html = (string) $this->request($app, 'GET', '/')->getBody();
@@ -59,7 +59,7 @@ final class HomeRoutesTest extends TestCase
         self::assertStringNotContainsString('brand-logo', $html);
         self::assertStringNotContainsString('medicare-logo', $html);
         self::assertStringContainsString('class="navbar-logo"', $html);
-        self::assertStringContainsString('src="/assets/img/pediatria/hero-640.webp"', $html);
+        self::assertStringContainsString('src="/assets/img/nutricao/hero-640.webp"', $html);
         self::assertStringContainsString('media="(max-width: 576px)"', $html);
         self::assertStringNotContainsString('hero-media-cutout', $html);
         self::assertStringNotContainsString('image/avif', $html);
@@ -68,8 +68,30 @@ final class HomeRoutesTest extends TestCase
         self::assertStringNotContainsString('doctor-avatar', $html);
         self::assertStringNotContainsString('proof-avatars', $html);
         self::assertStringNotContainsString('RQE RQE', $html);
-        self::assertStringContainsString('<link rel="icon" href="/assets/img/pediatria/mark.svg">', $html);
+        self::assertStringContainsString('<link rel="icon" href="/assets/img/nutricao/mark.svg">', $html);
         self::assertStringNotContainsString('rel="manifest"', $html);
+    }
+
+    public function testPediatriaHasAllegraBrand(): void
+    {
+        $app = TestAppFactory::create([
+            'base_url' => '',
+            'landing_content' => \App\Core\LandingContent::load(dirname(__DIR__), 'pediatria', 'pediatria'),
+        ]);
+
+        $html = (string) $this->request($app, 'GET', '/')->getBody();
+
+        self::assertStringContainsString('/assets/img/pediatria/logo.webp', $html);
+        self::assertStringContainsString('/assets/img/pediatria/logo-dark.webp', $html);
+        self::assertStringContainsString('hero-media-cutout', $html);
+        self::assertStringContainsString('/assets/img/pediatria/foto-540.avif', $html);
+        self::assertStringContainsString('/assets/img/pediatria/avatar-56.webp', $html);
+        self::assertStringContainsString('/assets/img/pediatria/icons/site.webmanifest', $html);
+        self::assertStringContainsString('RQE 00000', $html);
+
+        foreach (['logo.webp', 'logo-dark@2x.webp', 'foto-1260.webp', 'avatar-168.webp', 'icons/favicon.ico', 'icons/icon-512.png'] as $file) {
+            self::assertFileExists(dirname(__DIR__) . '/public/assets/img/pediatria/' . $file);
+        }
     }
 
     public function testHomeRendersCorrectAssetPathsWhenBasePathIsEmpty(): void
