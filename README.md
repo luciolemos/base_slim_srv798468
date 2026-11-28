@@ -105,9 +105,9 @@ O logo segue o mesmo processo em 44 px e 88 px de altura (`logo.webp` e `@2x`). 
 
 Mesmo kit do Medicare, em `public/assets/img/psicologia/`, ligado no bloco `brand` de `config/content/psicologia.php`. Originais em `resources/brand/psicologia/` (`hero.png`, `logo.png`).
 
-- **Foto**: `-trim`, 5 larguras (360 a 1080; o original tem 1181 px, então não há 1260) em WebP e AVIF.
+- **Foto**: `-trim` (recorte de 1063 × 1278), larguras 360, 540, 720 e 900 mais a nativa de 1063 (sem ampliar), em WebP e AVIF.
 - **Logo**: pixels com alfa < 10% zerados antes (o original tem um reflexo quase invisível sob o texto), `-trim`, 44 e 88 px de altura; `-dark` troca os verdes por `#e3efe7`; `logo-600.png` em paleta de 256 cores.
-- **Avatar**: recorte 540 × 540 do rosto na foto, sobre `#f5efe6`, em 56/112/168 px.
+- **Avatar**: recorte 540 × 540 do rosto na foto (`+315+40` no recorte), sobre `#f5efe6`, em 56/112/168 px.
 - **Ícones**: símbolo (cabeça com ψ) recortado do logo, no mesmo padrão do Medicare (ver abaixo).
 
 **Padrão dos ícones (todos os modelos)**: `favicon.ico` (16/32/48) e `icon-192/512.png` são um quadrado branco com cantos arredondados (raio de 22% do lado, cantos transparentes) e o símbolo ocupando 64% (69% no favicon); `apple-touch-icon.png` (180) e `icon-maskable-512.png` são quadrados opacos, porque o sistema arredonda sozinho, com o símbolo em 65% e 54% (área segura do maskable). PNGs em paleta de 255 cores (`PNG8:`).
