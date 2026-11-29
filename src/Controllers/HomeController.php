@@ -450,6 +450,35 @@ final class HomeController
             'demo' => (bool) ($this->config['noindex'] ?? false),
             'message_label' => (string) ($fields['message_label'] ?? 'Motivo da consulta'),
             'optional_label' => (string) ($fields['optional_label'] ?? 'Convênio / observações'),
+            ...$this->emailLogo($origin),
+        ];
+    }
+
+    /**
+     * Logo da clínica no topo do e-mail: o mesmo PNG dos dados estruturados (brand.schema_logo),
+     * pelo endereço público do site, com 40 px de altura. Nicho sem marca própria: sem logo.
+     *
+     * @return array{logo?: string, logo_width?: int, logo_height?: int}
+     */
+    private function emailLogo(string $origin): array
+    {
+        $path = ltrim(trim((string) ($this->landingContent()['brand']['schema_logo'] ?? '')), '/');
+        $file = dirname(__DIR__, 2) . '/public/' . $path;
+        if ($path === '' || !is_file($file)) {
+            return [];
+        }
+
+        $size = @getimagesize($file);
+        if ($size === false || $size[1] <= 0) {
+            return [];
+        }
+
+        $height = 40;
+
+        return [
+            'logo' => rtrim($origin, '/') . '/' . $path,
+            'logo_width' => (int) round($size[0] * $height / $size[1]),
+            'logo_height' => $height,
         ];
     }
 
