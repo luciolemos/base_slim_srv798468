@@ -33,6 +33,14 @@ final class ContactMailerBodyTest extends TestCase
         return $this->mailer->buildHtmlBody('psicologia_1', 'PSI-20261128-ABCD', '28/11/2026 18:19:18', $this->data, 'https://psicologia.natalcode.com.br', 'EMOTION', $context);
     }
 
+    public function testSenderNameShowsWhoFilledTheForm(): void
+    {
+        self::assertSame('CEDE via Clínica de Psicologia', $this->mailer->senderName(['nome' => '  CEDE ']));
+        self::assertSame('Maria Bcc: x@y.com via Clínica de Psicologia', $this->mailer->senderName(['nome' => "Maria\r\nBcc: x@y.com"]));
+        self::assertSame(str_repeat('Á', 60) . '… via Clínica de Psicologia', $this->mailer->senderName(['nome' => str_repeat('Á', 80)]));
+        self::assertSame('Clínica de Psicologia', $this->mailer->senderName(['nome' => '']));
+    }
+
     public function testPhoneIsFormattedWithOrWithoutCountryCode(): void
     {
         self::assertSame('+55 (84) 99636-0721', $this->mailer->formatPhone('+55 84 99636-0721'));
