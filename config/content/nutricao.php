@@ -3,6 +3,62 @@
 declare(strict_types=1);
 
 return [
+    // Marca NUTRIRE (demonstração). Originais em resources/brand/nutricao/.
+    'brand' => [
+        'logo' => [
+            'src' => 'assets/img/nutricao/logo.webp',
+            'src_2x' => 'assets/img/nutricao/logo@2x.webp',
+            'dark_src' => 'assets/img/nutricao/logo-dark.webp',
+            'dark_src_2x' => 'assets/img/nutricao/logo-dark@2x.webp',
+            'width' => 134,
+            'height' => 44,
+        ],
+        // Foto do topo (recorte com fundo transparente). Substitui hero.image.
+        // O original tem 1067 px de largura: a maior versão é 1080, sem ampliar.
+        'hero_image' => [
+            'src' => 'assets/img/nutricao/foto-540.webp',
+            'avif_sources' => [
+                ['path' => 'assets/img/nutricao/foto-360.avif', 'width' => 360],
+                ['path' => 'assets/img/nutricao/foto-540.avif', 'width' => 540],
+                ['path' => 'assets/img/nutricao/foto-720.avif', 'width' => 720],
+                ['path' => 'assets/img/nutricao/foto-900.avif', 'width' => 900],
+                ['path' => 'assets/img/nutricao/foto-1080.avif', 'width' => 1080],
+            ],
+            'sources' => [
+                ['path' => 'assets/img/nutricao/foto-360.webp', 'width' => 360],
+                ['path' => 'assets/img/nutricao/foto-540.webp', 'width' => 540],
+                ['path' => 'assets/img/nutricao/foto-720.webp', 'width' => 720],
+                ['path' => 'assets/img/nutricao/foto-900.webp', 'width' => 900],
+                ['path' => 'assets/img/nutricao/foto-1080.webp', 'width' => 1080],
+            ],
+            'sizes' => '(max-width: 575.98px) 92vw, 540px',
+            'width' => 1080,
+            'height' => 1236,
+            'alt' => 'Nutricionista sorridente de jaleco branco, com os braços cruzados',
+            'cutout' => true,
+        ],
+        // Rosto do mesmo nutricionista, para o cartão de prova social do topo.
+        'proof_avatar' => [
+            'src' => 'assets/img/nutricao/avatar-56.webp',
+            'sources' => [
+                ['path' => 'assets/img/nutricao/avatar-56.webp', 'width' => 56],
+                ['path' => 'assets/img/nutricao/avatar-112.webp', 'width' => 112],
+                ['path' => 'assets/img/nutricao/avatar-168.webp', 'width' => 168],
+            ],
+            'sizes' => '56px',
+            'width' => 56,
+            'height' => 56,
+        ],
+        // Favicon e ícones de atalho (maçã com a fita métrica sobre fundo branco).
+        'icons' => [
+            'ico' => 'assets/img/nutricao/icons/favicon.ico',
+            'png_192' => 'assets/img/nutricao/icons/icon-192.png',
+            'apple_touch' => 'assets/img/nutricao/icons/apple-touch-icon.png',
+            'manifest' => 'assets/img/nutricao/icons/site.webmanifest',
+        ],
+        // Logo usado nos dados estruturados (JSON-LD) no lugar de seo.schema.logo.
+        'schema_logo' => 'assets/img/nutricao/logo-600.png',
+    ],
     'seo' => [
         'title' => 'Clínica de Nutrição | Consulta nutricional com plano alimentar personalizado',
         'description' => 'Nutrição clínica com avaliação individual, plano alimentar personalizado e acompanhamento contínuo para saúde, rotina e desempenho.',
@@ -38,7 +94,7 @@ return [
         ],
         'responsible' => [
             'role' => 'Nutricionista responsável',
-            'name' => 'Carla Exemplo',
+            'name' => 'Rafael Exemplo',
             'registry' => 'CRN-6 00000',
             'rqe' => '',
         ],
