@@ -75,6 +75,17 @@ final class ContactMailerBodyTest extends TestCase
         self::assertStringContainsString(rawurlencode('Aqui é da NatalCode'), $html);
     }
 
+    public function testLogoReplacesBrandTextWhenTheNicheHasOne(): void
+    {
+        $html = $this->html(['brand' => 'EMOTION', 'logo' => 'https://psicologia.natalcode.com.br/assets/img/psicologia/logo-600.png', 'logo_width' => 124, 'logo_height' => 40]);
+        self::assertStringContainsString('<img src="https://psicologia.natalcode.com.br/assets/img/psicologia/logo-600.png" width="124" height="40" alt="EMOTION"', $html);
+        self::assertStringNotContainsString('letter-spacing:.06em;">EMOTION</div>', $html);
+
+        $plain = $this->html(['brand' => 'EMOTION']);
+        self::assertStringNotContainsString('<img', $plain);
+        self::assertStringContainsString('letter-spacing:.06em;">EMOTION</div>', $plain);
+    }
+
     public function testDefaultsWithoutContextKeepGenericLabels(): void
     {
         $html = $this->mailer->buildHtmlBody('id', 'MED-1', 'agora', $this->data, 'https://medicina.natalcode.com.br', 'MEDICARE');

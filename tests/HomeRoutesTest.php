@@ -602,6 +602,8 @@ final class HomeRoutesTest extends TestCase
         self::assertMatchesRegularExpression('/^pediatria_\d{14}_[a-f0-9]{12}$/', $capturedMessage['event_id'] ?? '');
         self::assertStringContainsString('Clínica Pediátrica | Nova solicitação de agendamento', $capturedMessage['subject'] ?? '');
         self::assertStringContainsString('Nova solicitação de agendamento', $capturedMessage['html_body'] ?? '');
+        // Logo da marca do conteúdo carregado (Medicare) no topo do e-mail, pelo endereço público e com 40 px de altura.
+        self::assertMatchesRegularExpression('#<img src="http://[^"]+/pediatria/assets/img/medico/logo-600\.png" width="\d+" height="40"#', $capturedMessage['html_body'] ?? '');
         self::assertFileDoesNotExist($this->storagePath . '/logs/contatos-fallback.log');
         self::assertFileExists($this->storagePath . '/logs/lead-events.log');
         $leadLog = file_get_contents($this->storagePath . '/logs/lead-events.log') ?: '';

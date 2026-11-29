@@ -251,6 +251,10 @@ HTML : '';
 
         $brand = $e($c['brand']);
         $site = $e($c['site']);
+        // Logo da clínica (quando o nicho tem marca própria); sem logo, fica o nome em texto.
+        $brandHeader = $c['logo'] !== '' && $c['logo_width'] > 0 && $c['logo_height'] > 0
+            ? '<img src="' . $e($c['logo']) . '" width="' . $c['logo_width'] . '" height="' . $c['logo_height'] . '" alt="' . $brand . '" style="display:block;border:0;width:' . $c['logo_width'] . 'px;height:' . $c['logo_height'] . 'px;margin:0 0 12px;">'
+            : '<div style="font-size:13px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;">' . $brand . '</div>';
         $messageLabel = $e($c['message_label']);
 
         return <<<HTML
@@ -258,7 +262,7 @@ HTML : '';
   <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
     <tr>
       <td style="padding:18px 20px;border-bottom:1px solid #e5e7eb;">
-        <div style="font-size:13px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;">{$brand}</div>
+        {$brandHeader}
         <div style="font-size:20px;line-height:1.3;font-weight:800;margin-top:4px;">Nova solicitação de agendamento</div>
         <div style="margin-top:10px;font-size:13px;color:#4b5563;line-height:1.5;">
           <span style="display:inline-block;padding:2px 8px;border:1px solid #d1d5db;border-radius:999px;background:#f3f4f6;color:#111827;font-family:Consolas,'Courier New',monospace;font-size:12px;">{$e($requestId)}</span>
@@ -293,7 +297,7 @@ HTML;
      * Rótulos, marca e site do e-mail. Os rótulos vêm do formulário do nicho
      * (form.fields em config/content), para o e-mail usar os mesmos nomes da página.
      *
-     * @return array{brand: string, site: string, demo: bool, message_label: string, optional_label: string}
+     * @return array{brand: string, site: string, demo: bool, message_label: string, optional_label: string, logo: string, logo_width: int, logo_height: int}
      */
     private function context(array $context, string $origin, string $fallbackBrand): array
     {
@@ -310,6 +314,9 @@ HTML;
             'demo' => (bool) ($context['demo'] ?? false),
             'message_label' => trim((string) ($context['message_label'] ?? '')) ?: 'Mensagem',
             'optional_label' => $optionalLabel,
+            'logo' => trim((string) ($context['logo'] ?? '')),
+            'logo_width' => (int) ($context['logo_width'] ?? 0),
+            'logo_height' => (int) ($context['logo_height'] ?? 0),
         ];
     }
 
