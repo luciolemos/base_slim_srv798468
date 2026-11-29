@@ -32,11 +32,13 @@ return [
                 ['path' => 'assets/img/nutricao/foto-1080.webp', 'width' => 1080],
                 ['path' => 'assets/img/nutricao/foto-1260.webp', 'width' => 1260],
             ],
-            'sizes' => '(max-width: 575.98px) 92vw, 540px',
+            'sizes' => '(max-width: 575.98px) 92vw, 680px',
             'width' => 1260,
             'height' => 994,
             'alt' => 'Nutricionista sorridente de jaleco branco segurando uma maçã, ao lado de uma tigela de frutas',
             'cutout' => true,
+            // Foto larga: ocupa a coluna toda (sem o limite de 540 px dos recortes em pé).
+            'wide' => true,
         ],
         // Rosto do mesmo nutricionista, para o cartão de prova social do topo.
         'proof_avatar' => [
