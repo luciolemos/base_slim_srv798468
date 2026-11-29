@@ -59,7 +59,7 @@ final class CreateLandingScriptTest extends TestCase
         self::assertFileDoesNotExist($target . '/config/content/veterinaria.php');
         self::assertStringContainsString('APP_CONTENT_FILE="odontologia"', (string) file_get_contents($target . '/.env'));
         self::assertStringContainsString('APP_SLUG="odontologia"', (string) file_get_contents($target . '/.env'));
-        self::assertStringContainsString('APP_WHATSAPP_NUMBER="5584996360721"', (string) file_get_contents($target . '/.env'));
+        self::assertStringContainsString('APP_WHATSAPP_NUMBER="5584999031906"', (string) file_get_contents($target . '/.env'));
         self::assertStringContainsString('APP_WHATSAPP_MESSAGE="Oi! Quero conversar sobre o projeto de uma landing page com a NatalCode."', (string) file_get_contents($target . '/.env'));
         self::assertStringContainsString('Desenvolvido por <a href="https://natalcode.com.br/" target="_blank" rel="noopener noreferrer">NatalCode</a> - Soluções Digitais', (string) file_get_contents($target . '/config/content/landing.php'));
         self::assertStringNotContainsString('footer_content.credit|raw', (string) file_get_contents($target . '/views/partials/footer.twig'));
