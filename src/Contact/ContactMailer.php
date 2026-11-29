@@ -69,7 +69,7 @@ final class ContactMailer implements MailerInterface
                 ];
             }
 
-            $smtpResult = $this->sendViaSmtp($to, $subject, $textBody, $htmlBody, $from, $replyTo);
+            $smtpResult = $this->sendViaSmtp($to, $subject, $textBody, $htmlBody, $from, $replyTo, $this->senderName($data));
             if (!$smtpResult['ok']) {
                 return [
                     'ok'           => false,
@@ -92,7 +92,7 @@ final class ContactMailer implements MailerInterface
         $headers = [
             'MIME-Version: 1.0',
             'Content-Type: text/plain; charset=UTF-8',
-            'From: ' . $from,
+            'From: ' . mb_encode_mimeheader($this->senderName($data), 'UTF-8', 'B') . ' <' . $from . '>',
         ];
         if ($replyTo !== null) {
             $headers[] = 'Reply-To: ' . $replyTo;
@@ -108,6 +108,27 @@ final class ContactMailer implements MailerInterface
         }
 
         return ['ok' => true, 'reason' => '', 'user_message' => ''];
+    }
+
+    /**
+     * Nome do remetente: quem preencheu o formulário + "via" + a clínica ("Maria Silva via
+     * Clínica de Nutrição"), para a caixa de entrada mostrar quem pediu o agendamento.
+     * O endereço continua o do site (CONTACT_FROM), o único que o SMTP autoriza.
+     *
+     * @param array<string, mixed> $data
+     */
+    public function senderName(array $data): string
+    {
+        $brand = trim((string) ($this->config['app_name'] ?? 'Clínica Médica'));
+        $name  = trim((string) preg_replace('/[\x00-\x1F\x7F]+|\s{2,}/u', ' ', (string) ($data['nome'] ?? '')));
+        if ($name === '') {
+            return $brand;
+        }
+        if (mb_strlen($name) > 60) {
+            $name = rtrim(mb_substr($name, 0, 60)) . '…';
+        }
+
+        return $name . ' via ' . $brand;
     }
 
     public function resolveFromAddress(): string
@@ -350,7 +371,8 @@ HTML;
         string $textBody,
         string $htmlBody,
         string $from,
-        ?string $replyTo
+        ?string $replyTo,
+        string $fromName
     ): array {
         $mail = new PHPMailer(true);
         try {
@@ -373,7 +395,7 @@ HTML;
                 $mail->SMTPAutoTLS = false;
             }
 
-            $mail->setFrom($from, (string) ($this->config['app_name'] ?? 'Clínica Médica'));
+            $mail->setFrom($from, $fromName);
             $mail->addAddress($to);
             if ($replyTo !== null) {
                 $mail->addReplyTo($replyTo);
