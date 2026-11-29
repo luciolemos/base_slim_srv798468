@@ -14,7 +14,6 @@ return [
             'height' => 44,
         ],
         // Foto do topo (recorte com fundo transparente). Substitui hero.image.
-        // O original tem 1067 px de largura: a maior versão é 1080, sem ampliar.
         'hero_image' => [
             'src' => 'assets/img/nutricao/foto-540.webp',
             'avif_sources' => [
@@ -23,6 +22,7 @@ return [
                 ['path' => 'assets/img/nutricao/foto-720.avif', 'width' => 720],
                 ['path' => 'assets/img/nutricao/foto-900.avif', 'width' => 900],
                 ['path' => 'assets/img/nutricao/foto-1080.avif', 'width' => 1080],
+                ['path' => 'assets/img/nutricao/foto-1260.avif', 'width' => 1260],
             ],
             'sources' => [
                 ['path' => 'assets/img/nutricao/foto-360.webp', 'width' => 360],
@@ -30,11 +30,12 @@ return [
                 ['path' => 'assets/img/nutricao/foto-720.webp', 'width' => 720],
                 ['path' => 'assets/img/nutricao/foto-900.webp', 'width' => 900],
                 ['path' => 'assets/img/nutricao/foto-1080.webp', 'width' => 1080],
+                ['path' => 'assets/img/nutricao/foto-1260.webp', 'width' => 1260],
             ],
             'sizes' => '(max-width: 575.98px) 92vw, 540px',
-            'width' => 1080,
-            'height' => 1236,
-            'alt' => 'Nutricionista sorridente de jaleco branco, com os braços cruzados',
+            'width' => 1260,
+            'height' => 994,
+            'alt' => 'Nutricionista sorridente de jaleco branco segurando uma maçã, ao lado de uma tigela de frutas',
             'cutout' => true,
         ],
         // Rosto do mesmo nutricionista, para o cartão de prova social do topo.

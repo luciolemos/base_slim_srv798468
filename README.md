@@ -123,9 +123,9 @@ Mesmo kit, em `public/assets/img/pediatria/`, ligado no bloco `brand` de `config
 
 Mesmo kit, em `public/assets/img/nutricao/`, ligado no bloco `brand` de `config/content/nutricao.php`. Originais em `resources/brand/nutricao/` (`hero.png`, `logo.png`).
 
-- **Foto**: nutricionista de jaleco com o logo (1067 × 1221 depois do `-trim`), larguras 360 a 1080 em WebP e AVIF — sem a de 1260, para não ampliar o original.
+- **Foto**: nutricionista de jaleco com o logo, uma maçã na mão e uma tigela de frutas (1404 × 1108 depois do `-trim`), larguras 360 a 1260 em WebP e AVIF.
 - **Logo**: alfa < 10% zerado, `-trim`, 44 e 88 px de altura; no `-dark`, só o texto verde-escuro (x ≥ 560 no original recortado) vira `#e3efe7` — a maçã, a folha e a fita dourada mantêm as cores.
-- **Avatar**: rosto do nutricionista (`460 × 460+320+40` na foto recortada).
+- **Avatar**: rosto do nutricionista (`440 × 440+505+50` na foto recortada), sobre `#f3f1e8`.
 - **Ícones**: maçã com a fita métrica, recortada do logo (536 px de largura, antes da linha dourada).
 
 **Padrão dos ícones (todos os modelos)**: `favicon.ico` (16/32/48) e `icon-192/512.png` são um quadrado branco com cantos arredondados (raio de 22% do lado, cantos transparentes) e o símbolo ocupando 64% (69% no favicon); `apple-touch-icon.png` (180) e `icon-maskable-512.png` são quadrados opacos, porque o sistema arredonda sozinho, com o símbolo em 65% e 54% (área segura do maskable). PNGs em paleta de 255 cores (`PNG8:`).

@@ -111,8 +111,8 @@ final class HomeRoutesTest extends TestCase
         self::assertStringContainsString('/assets/img/nutricao/icons/site.webmanifest', $html);
         self::assertStringContainsString('Rafael Exemplo', $html);
         self::assertStringContainsString('CRN-6 00000', $html);
-        // O original tem 1067 px: a maior versão é 1080, sem a de 1260.
-        self::assertStringNotContainsString('foto-1260', $html);
+        // O original tem 1404 px de largura: há versão de 1260.
+        self::assertStringContainsString('/assets/img/nutricao/foto-1260.avif', $html);
 
         foreach (['logo.webp', 'logo-dark@2x.webp', 'foto-1080.webp', 'foto-1080.avif', 'avatar-168.webp', 'icons/favicon.ico', 'icons/icon-512.png'] as $file) {
             self::assertFileExists(dirname(__DIR__) . '/public/assets/img/nutricao/' . $file);
