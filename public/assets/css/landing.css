@@ -951,6 +951,24 @@ html.fx-ready .hero-media-cutout img {
   mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
 }
 
+/* Foto recortada mais larga que alta (hero_image.wide): ocupa a coluna inteira e avança
+   um pouco em direção à margem direita, para o rosto não ficar pequeno. */
+.hero-media-cutout-wide {
+  max-width: 680px;
+}
+
+@media (min-width: 992px) {
+  .hero-media-cutout-wide {
+    max-width: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero-media-cutout-wide {
+    margin-right: -2.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-title-motion .hero-title-part,
   .hero-title-part-2,

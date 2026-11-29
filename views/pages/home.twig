@@ -152,7 +152,7 @@
       </div>
 
       <div class="col-lg-6">
-        <div class="p-0 hero-media{{ hero_image.cutout|default(false) ? ' hero-media-cutout' : '' }}">
+        <div class="p-0 hero-media{{ hero_image.cutout|default(false) ? ' hero-media-cutout' : '' }}{{ hero_image.wide|default(false) ? ' hero-media-cutout-wide' : '' }}">
           <picture>
             {% if hero_mobile.src|default('') %}
             <source
