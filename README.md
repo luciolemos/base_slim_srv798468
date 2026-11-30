@@ -115,9 +115,9 @@ Mesmo kit do Medicare, em `public/assets/img/psicologia/`, ligado no bloco `bran
 
 Mesmo kit, em `public/assets/img/pediatria/`, ligado no bloco `brand` de `config/content/pediatria.php`. Originais em `resources/brand/pediatria/` (`hero.png`, `logo.png`).
 
-- **Foto**: pediatra com criança e ursinho (1372 × 1147), larguras 360 a 1260 em WebP e AVIF.
+- **Foto**: pediatra com criança e ursinho, com o logo padronizado no jaleco (1366 × 1146 depois do `-trim`, alfa < 10% zerado), larguras 360 a 1260 em WebP e AVIF.
 - **Logo**: alfa < 10% zerado, `-trim`, 44 e 88 px de altura; no `-dark`, só o texto (à direita do símbolo, x ≥ 640 no original recortado) troca o azul-petróleo `#024D51` por `#e3efe7` — o cabelo do menino, do mesmo tom, fica.
-- **Avatar**: rosto da pediatra (`470 × 470+600+45` no original).
+- **Avatar**: rosto da pediatra (`520 × 520+575+15` na foto recortada), sobre `#f6ece1`.
 - **Ícones**: coração com as crianças e a cruz, recortado do logo (650 px de largura, sem o pedaço do "A").
 
 ## Marca da nutrição (NUTRIRE)

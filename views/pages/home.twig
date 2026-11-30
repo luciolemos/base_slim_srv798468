@@ -22,8 +22,8 @@
   rel="preload"
   as="image"
   media="{{ hero_mobile_media }}"
-  href="{{ base_url }}/{{ hero_mobile.src }}"
-  imagesrcset="{% for source in hero_mobile_sources %}{{ base_url }}/{{ source.path }} {{ source.width }}w{{ loop.last ? '' : ', ' }}{% endfor %}"
+  href="{{ base_url }}/{{ hero_mobile.src|versioned }}"
+  imagesrcset="{% for source in hero_mobile_sources %}{{ base_url }}/{{ source.path|versioned }} {{ source.width }}w{{ loop.last ? '' : ', ' }}{% endfor %}"
   imagesizes="{{ hero_mobile.sizes|default('92vw') }}"
   fetchpriority="high"
 >
@@ -35,10 +35,10 @@
   {% if hero_mobile.src|default('') %}media="{{ hero_image.desktop_media|default('(min-width: 577px)') }}"{% endif %}
   {% if hero_avif_sources %}
   type="image/avif"
-  imagesrcset="{% for source in hero_avif_sources %}{{ base_url }}/{{ source.path }} {{ source.width }}w{{ loop.last ? '' : ', ' }}{% endfor %}"
+  imagesrcset="{% for source in hero_avif_sources %}{{ base_url }}/{{ source.path|versioned }} {{ source.width }}w{{ loop.last ? '' : ', ' }}{% endfor %}"
   {% else %}
-  href="{{ base_url }}/{{ hero_image_src }}"
-  imagesrcset="{% for source in hero_sources %}{{ base_url }}/{{ source.path }} {{ source.width }}w{{ loop.last ? '' : ', ' }}{% endfor %}"
+  href="{{ base_url }}/{{ hero_image_src|versioned }}"
+  imagesrcset="{% for source in hero_sources %}{{ base_url }}/{{ source.path|versioned }} {{ source.width }}w{{ loop.last ? '' : ', ' }}{% endfor %}"
   {% endif %}
   imagesizes="{{ hero_image_sizes }}"
   fetchpriority="high"
@@ -123,8 +123,8 @@
           {% if proof_avatar.src|default('') %}
           <div class="proof-avatars" aria-hidden="true">
             <img
-              src="{{ base_url }}/{{ proof_avatar.src }}"
-              srcset="{% for source in proof_avatar_sources %}{{ base_url }}/{{ source.path }} {{ source.width }}w{{ loop.last ? '' : ', ' }}{% endfor %}"
+              src="{{ base_url }}/{{ proof_avatar.src|versioned }}"
+              srcset="{% for source in proof_avatar_sources %}{{ base_url }}/{{ source.path|versioned }} {{ source.width }}w{{ loop.last ? '' : ', ' }}{% endfor %}"
               sizes="{{ proof_avatar.sizes|default('56px') }}"
               alt=""
               width="{{ proof_avatar.width|default(56) }}"
@@ -158,24 +158,24 @@
             <source
               type="image/webp"
               media="{{ hero_mobile_media }}"
-              srcset="{% for source in hero_mobile_sources %}{{ base_url }}/{{ source.path }} {{ source.width }}w{{ loop.last ? '' : ', ' }}{% endfor %}"
+              srcset="{% for source in hero_mobile_sources %}{{ base_url }}/{{ source.path|versioned }} {{ source.width }}w{{ loop.last ? '' : ', ' }}{% endfor %}"
               sizes="{{ hero_mobile.sizes|default('92vw') }}"
             >
             {% endif %}
             {% if hero_avif_sources %}
             <source
               type="image/avif"
-              srcset="{% for source in hero_avif_sources %}{{ base_url }}/{{ source.path }} {{ source.width }}w{{ loop.last ? '' : ', ' }}{% endfor %}"
+              srcset="{% for source in hero_avif_sources %}{{ base_url }}/{{ source.path|versioned }} {{ source.width }}w{{ loop.last ? '' : ', ' }}{% endfor %}"
               sizes="{{ hero_image_sizes }}"
             >
             {% endif %}
             <source
               type="image/webp"
-              srcset="{% for source in hero_sources %}{{ base_url }}/{{ source.path }} {{ source.width }}w{{ loop.last ? '' : ', ' }}{% endfor %}"
+              srcset="{% for source in hero_sources %}{{ base_url }}/{{ source.path|versioned }} {{ source.width }}w{{ loop.last ? '' : ', ' }}{% endfor %}"
               sizes="{{ hero_image_sizes }}"
             >
             <img
-              src="{{ base_url }}/{{ hero_image_src }}"
+              src="{{ base_url }}/{{ hero_image_src|versioned }}"
               alt="{{ hero_image.alt|default('Atendimento em consultório') }}"
                 class="img-fluid"
                 fetchpriority="high"
