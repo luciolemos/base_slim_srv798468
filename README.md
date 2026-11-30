@@ -133,7 +133,7 @@ Mesmo kit, em `public/assets/img/nutricao/`, ligado no bloco `brand` de `config/
 
 Mesmo kit, em `public/assets/img/odontologia/`, ligado no bloco `brand` de `config/content/odontologia.php`. Originais em `resources/brand/odontologia/` (`hero.png` já recortado, `logo.png`).
 
-- **Foto**: dentista de jaleco com o logo, braços cruzados, já recortada no original. Pixels com alfa < 10% zerados (restos quase invisíveis do recorte) e `-trim`: 935 × 1155, em pé (sem `wide`). Larguras 360, 540, 720 e 900 mais a nativa de 935, em WebP e AVIF.
+- **Foto**: dentista de jaleco com o logo, braços cruzados, já recortada no original. Pixels com alfa < 10% zerados (restos quase invisíveis do recorte) e `-trim`: 935 × 1155. Limpeza da borda do cabelo: nos pixels semitransparentes, o branco do fundo original foi descontado da cor (`C = (C_obs − (1 − α)) / α`), o que tira o contorno claro no tema escuro; as frestas brancas opacas entre as mechas do lado esquerdo (x < 300, 150 < y < 610) foram preenchidas com a cor média do cabelo em volta, em pé (sem `wide`). Larguras 360, 540, 720 e 900 mais a nativa de 935, em WebP e AVIF.
 - **Logo**: alfa < 10% zerado, `-trim`, 44 e 88 px de altura (174 × 44, mais largo que os outros por causa do nome); no `-dark`, só o texto verde-escuro (x ≥ 530 no original recortado, vermelho < 45%) vira `#e3efe7` — o dente, o sorriso, a estrela e os detalhes dourados mantêm as cores.
 - **Avatar**: rosto da dentista (`580 × 580+178+0` na foto recortada), sobre `#eef5f2`.
 - **Ícones**: o dente com o sorriso dourado, recortado do logo (520 px de largura, antes do "S").
