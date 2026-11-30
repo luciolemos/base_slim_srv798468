@@ -10,7 +10,7 @@ return [
             'src_2x' => 'assets/img/pediatria/logo@2x.webp',
             'dark_src' => 'assets/img/pediatria/logo-dark.webp',
             'dark_src_2x' => 'assets/img/pediatria/logo-dark@2x.webp',
-            'width' => 143,
+            'width' => 137,
             'height' => 44,
         ],
         // Foto do topo (recorte com fundo transparente). Substitui hero.image.

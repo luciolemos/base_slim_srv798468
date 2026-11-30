@@ -10,7 +10,7 @@ return [
             'src_2x' => 'assets/img/psicologia/logo@2x.webp',
             'dark_src' => 'assets/img/psicologia/logo-dark.webp',
             'dark_src_2x' => 'assets/img/psicologia/logo-dark@2x.webp',
-            'width' => 135,
+            'width' => 117,
             'height' => 44,
         ],
         // Foto do topo (recorte com fundo transparente). Substitui hero.image.
