@@ -92,7 +92,7 @@ return [
             ['label' => 'Segunda a sexta', 'time' => '8h às 18h', 'days' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens' => '08:00', 'closes' => '18:00'],
         ],
         'responsible' => [
-            'role' => 'Responsável técnico',
+            'role' => 'Responsável técnica',
             'name' => 'Dra. Paula Exemplo',
             'registry' => 'CRO/RN 00000',
             'rqe' => '',

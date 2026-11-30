@@ -919,6 +919,15 @@ html.fx-ready .hero-media img {
   box-shadow: var(--shadow-lg);
 }
 
+/* Desktop: as duas colunas do topo alinhadas pelo topo. Centralizada, a foto descia quando o
+   texto ao lado era mais longo (cartão do responsável com mais linhas) e cada modelo ficava
+   com a foto numa altura diferente; agora ela começa na altura do selo em todos. */
+@media (min-width: 992px) {
+  .hero > .container > .row {
+    align-items: flex-start;
+  }
+}
+
 /* Foto recortada (fundo transparente): sem moldura de cartão; sombra segue o contorno,
    um brilho da paleta fica atrás e a base se dissolve no fundo da página. */
 .hero-media-cutout {
