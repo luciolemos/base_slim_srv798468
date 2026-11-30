@@ -73,7 +73,8 @@
 
 <header class="hero py-5 py-lg-6">
   <div class="container position-relative">
-    <div class="row align-items-center g-4 g-lg-5">
+    {# Sem align-items-center: no desktop as colunas se alinham pelo topo (landing.css). #}
+    <div class="row g-4 g-lg-5">
       <div class="col-lg-6">
         <div class="hero-badge mb-3">
           <i class="bi bi-{{ hero.badge_icon|default('heart-pulse') }}"></i>
