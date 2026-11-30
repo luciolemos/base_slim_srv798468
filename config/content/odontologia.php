@@ -116,7 +116,7 @@ return [
         'title_parts' => [
             'Cuidado odontológico',
             'limpo e planejado',
-            'para preservar saúde, função e estética do sorriso.',
+            'para a saúde, a função e a estética do sorriso.', // espaço fixo: "a" não fica sozinho no fim da linha
         ],
         'lead' => 'Avaliação odontológica, prevenção, estética dental e acompanhamento com orientação clara, agenda organizada e condutas indicadas de forma responsável.',
         'primary_cta' => [
