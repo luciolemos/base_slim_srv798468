@@ -20,21 +20,23 @@ return [
                 ['path' => 'assets/img/odontologia/foto-360.avif', 'width' => 360],
                 ['path' => 'assets/img/odontologia/foto-540.avif', 'width' => 540],
                 ['path' => 'assets/img/odontologia/foto-720.avif', 'width' => 720],
-                ['path' => 'assets/img/odontologia/foto-793.avif', 'width' => 793],
+                ['path' => 'assets/img/odontologia/foto-900.avif', 'width' => 900],
+                ['path' => 'assets/img/odontologia/foto-935.avif', 'width' => 935],
             ],
             'sources' => [
                 ['path' => 'assets/img/odontologia/foto-360.webp', 'width' => 360],
                 ['path' => 'assets/img/odontologia/foto-540.webp', 'width' => 540],
                 ['path' => 'assets/img/odontologia/foto-720.webp', 'width' => 720],
-                ['path' => 'assets/img/odontologia/foto-793.webp', 'width' => 793],
+                ['path' => 'assets/img/odontologia/foto-900.webp', 'width' => 900],
+                ['path' => 'assets/img/odontologia/foto-935.webp', 'width' => 935],
             ],
             'sizes' => '(max-width: 575.98px) 92vw, 540px',
-            'width' => 793,
-            'height' => 1008,
+            'width' => 935,
+            'height' => 1155,
             'alt' => 'Dentista sorridente de jaleco branco com o logo da clínica, de braços cruzados',
             'cutout' => true,
         ],
-        // Rosto do mesmo dentista, para o cartão de prova social do topo.
+        // Rosto da mesma dentista, para o cartão de prova social do topo.
         'proof_avatar' => [
             'src' => 'assets/img/odontologia/avatar-56.webp',
             'sources' => [
@@ -91,7 +93,7 @@ return [
         ],
         'responsible' => [
             'role' => 'Responsável técnico',
-            'name' => 'Dr. Paulo Exemplo',
+            'name' => 'Dra. Paula Exemplo',
             'registry' => 'CRO/RN 00000',
             'rqe' => '',
         ],
