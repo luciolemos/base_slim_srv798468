@@ -59,7 +59,7 @@ final class HomeRoutesTest extends TestCase
         self::assertStringNotContainsString('brand-logo', $html);
         self::assertStringNotContainsString('medicare-logo', $html);
         self::assertStringContainsString('class="navbar-logo"', $html);
-        self::assertStringContainsString('src="/assets/img/veterinaria/hero-640.webp"', $html);
+        self::assertStringContainsString('src="/assets/img/veterinaria/hero-640.webp?v=', $html);
         self::assertStringContainsString('media="(max-width: 576px)"', $html);
         self::assertStringNotContainsString('hero-media-cutout', $html);
         self::assertStringNotContainsString('image/avif', $html);
@@ -167,12 +167,12 @@ final class HomeRoutesTest extends TestCase
         self::assertStringContainsString('src="/assets/img/medico/logo.webp?v=' . $v . '"', $html);
         self::assertMatchesRegularExpression('#/assets/img/medico/logo-dark@2x\.webp\?v=[0-9a-f]{8} 2x#', $html);
         self::assertStringContainsString('class="navbar-brand d-flex align-items-center has-dark-logo" href="/"', $html);
-        self::assertStringContainsString('src="/assets/img/medico/foto-540.webp"', $html);
+        self::assertStringContainsString('src="/assets/img/medico/foto-540.webp?v=', $html);
         self::assertStringContainsString('type="image/avif"', $html);
-        self::assertStringContainsString('/assets/img/medico/foto-1260.avif 1260w', $html);
+        self::assertMatchesRegularExpression('#/assets/img/medico/foto-1260\.avif\?v=[0-9a-f]{8} 1260w#', $html);
         self::assertStringContainsString('class="p-0 hero-media hero-media-cutout"', $html);
         self::assertStringContainsString('class="hero-proof glass mt-3 hero-proof-authority"', $html);
-        self::assertStringContainsString('/assets/img/medico/avatar-112.webp 112w', $html);
+        self::assertMatchesRegularExpression('#/assets/img/medico/avatar-112\.webp\?v=[0-9a-f]{8} 112w#', $html);
         self::assertMatchesRegularExpression('#<span class="proof-registry">\s*Diretora técnica · CRM/RN 00000\s*</span>#u', $html);
         self::assertStringNotContainsString('assets/img/clinic-mark.svg', $html);
         self::assertStringNotContainsString('assets/img/img_default_640.webp', $html);

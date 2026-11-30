@@ -34,7 +34,7 @@ return [
             ],
             'sizes' => '(max-width: 575.98px) 92vw, 540px',
             'width' => 1260,
-            'height' => 1053,
+            'height' => 1057,
             'alt' => 'Pediatra sorridente abraçando uma criança que segura um ursinho de pelúcia',
             'cutout' => true,
         ],
