@@ -476,7 +476,8 @@ final class HomeController
         $height = 40;
 
         return [
-            'logo' => rtrim($origin, '/') . '/' . $path,
+            // Versão pelo conteúdo: logo trocada com o mesmo nome não fica presa no cache do e-mail.
+            'logo' => rtrim($origin, '/') . '/' . $path . '?v=' . substr((string) md5_file($file), 0, 8),
             'logo_width' => (int) round($size[0] * $height / $size[1]),
             'logo_height' => $height,
         ];
