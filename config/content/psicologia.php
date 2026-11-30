@@ -118,7 +118,7 @@ return [
             'calmo e presente',
             'para cuidar da sua saúde emocional com clareza.',
         ],
-        'lead' => 'Atendimento psicológico individual com escuta qualificada, organização do cuidado e uma presença clínica acolhedora para atravessar ansiedade, sobrecarga, conflitos e processos de mudança com mais estabilidade.',
+        'lead' => 'Atendimento psicológico individual com escuta qualificada e presença acolhedora para atravessar ansiedade, sobrecarga, conflitos e mudanças com mais estabilidade.',
         'primary_cta' => [
             'label' => 'Marcar primeiro atendimento',
             'href' => '#form-orcamento',
