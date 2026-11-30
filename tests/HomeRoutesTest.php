@@ -90,11 +90,11 @@ final class HomeRoutesTest extends TestCase
         self::assertStringContainsString('/assets/img/odontologia/icons/site.webmanifest', $html);
         self::assertStringContainsString('Dra. Paula Exemplo', $html);
         self::assertStringContainsString('CRO/RN 00000', $html);
-        // O recorte tem 935 px: a maior versão é a nativa, sem ampliar.
-        self::assertStringContainsString('foto-935.avif', $html);
+        // O recorte tem 953 px: a maior versão é a nativa, sem ampliar.
+        self::assertStringContainsString('foto-953.avif', $html);
         self::assertStringNotContainsString('foto-1080', $html);
 
-        foreach (['logo.webp', 'logo-dark@2x.webp', 'logo-600.png', 'foto-935.webp', 'foto-935.avif', 'avatar-168.webp', 'icons/favicon.ico', 'icons/icon-512.png', 'icons/icon-maskable-512.png'] as $file) {
+        foreach (['logo.webp', 'logo-dark@2x.webp', 'logo-600.png', 'foto-953.webp', 'foto-953.avif', 'avatar-168.webp', 'icons/favicon.ico', 'icons/icon-512.png', 'icons/icon-maskable-512.png'] as $file) {
             self::assertFileExists(dirname(__DIR__) . '/public/assets/img/odontologia/' . $file);
         }
     }
