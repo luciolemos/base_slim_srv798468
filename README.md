@@ -133,9 +133,9 @@ Mesmo kit, em `public/assets/img/nutricao/`, ligado no bloco `brand` de `config/
 
 Mesmo kit, em `public/assets/img/odontologia/`, ligado no bloco `brand` de `config/content/odontologia.php`. Originais em `resources/brand/odontologia/` (`hero.png` já recortado, `logo.png`).
 
-- **Foto**: a original vinha com o consultório ao fundo. O fundo foi removido com `@imgly/background-removal-node` (modelo `medium`), a borda do alfa contraída 2 px e suavizada, e os pixels semitransparentes da borda dessaturados (tiram o brilho alaranjado do painel de madeira no cabelo). Recorte final de 793 × 1008, em pé (sem `wide`): larguras 360, 540 e 720 mais a nativa de 793, em WebP e AVIF.
+- **Foto**: dentista de jaleco com o logo, braços cruzados, já recortada no original. Pixels com alfa < 10% zerados (restos quase invisíveis do recorte) e `-trim`: 935 × 1155, em pé (sem `wide`). Larguras 360, 540, 720 e 900 mais a nativa de 935, em WebP e AVIF.
 - **Logo**: alfa < 10% zerado, `-trim`, 44 e 88 px de altura (174 × 44, mais largo que os outros por causa do nome); no `-dark`, só o texto verde-escuro (x ≥ 530 no original recortado, vermelho < 45%) vira `#e3efe7` — o dente, o sorriso, a estrela e os detalhes dourados mantêm as cores.
-- **Avatar**: rosto do dentista (`470 × 470+187+0` na foto recortada), sobre `#eef5f2`.
+- **Avatar**: rosto da dentista (`580 × 580+178+0` na foto recortada), sobre `#eef5f2`.
 - **Ícones**: o dente com o sorriso dourado, recortado do logo (520 px de largura, antes do "S").
 - **Paleta** recomendada no `.env`: `APP_PALETTE="emerald"`.
 
