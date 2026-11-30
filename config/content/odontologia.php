@@ -3,6 +3,59 @@
 declare(strict_types=1);
 
 return [
+    // Marca SORRIRE (demonstração). Originais em resources/brand/odontologia/.
+    'brand' => [
+        'logo' => [
+            'src' => 'assets/img/odontologia/logo.webp',
+            'src_2x' => 'assets/img/odontologia/logo@2x.webp',
+            'dark_src' => 'assets/img/odontologia/logo-dark.webp',
+            'dark_src_2x' => 'assets/img/odontologia/logo-dark@2x.webp',
+            'width' => 174,
+            'height' => 44,
+        ],
+        // Foto do topo (recorte com fundo transparente). Substitui hero.image.
+        'hero_image' => [
+            'src' => 'assets/img/odontologia/foto-540.webp',
+            'avif_sources' => [
+                ['path' => 'assets/img/odontologia/foto-360.avif', 'width' => 360],
+                ['path' => 'assets/img/odontologia/foto-540.avif', 'width' => 540],
+                ['path' => 'assets/img/odontologia/foto-720.avif', 'width' => 720],
+                ['path' => 'assets/img/odontologia/foto-793.avif', 'width' => 793],
+            ],
+            'sources' => [
+                ['path' => 'assets/img/odontologia/foto-360.webp', 'width' => 360],
+                ['path' => 'assets/img/odontologia/foto-540.webp', 'width' => 540],
+                ['path' => 'assets/img/odontologia/foto-720.webp', 'width' => 720],
+                ['path' => 'assets/img/odontologia/foto-793.webp', 'width' => 793],
+            ],
+            'sizes' => '(max-width: 575.98px) 92vw, 540px',
+            'width' => 793,
+            'height' => 1008,
+            'alt' => 'Dentista sorridente de jaleco branco com o logo da clínica, de braços cruzados',
+            'cutout' => true,
+        ],
+        // Rosto do mesmo dentista, para o cartão de prova social do topo.
+        'proof_avatar' => [
+            'src' => 'assets/img/odontologia/avatar-56.webp',
+            'sources' => [
+                ['path' => 'assets/img/odontologia/avatar-56.webp', 'width' => 56],
+                ['path' => 'assets/img/odontologia/avatar-112.webp', 'width' => 112],
+                ['path' => 'assets/img/odontologia/avatar-168.webp', 'width' => 168],
+            ],
+            'sizes' => '56px',
+            'width' => 56,
+            'height' => 56,
+        ],
+        // Favicon e ícones de atalho (dente com o sorriso dourado sobre fundo branco).
+        'icons' => [
+            'ico' => 'assets/img/odontologia/icons/favicon.ico',
+            'png_192' => 'assets/img/odontologia/icons/icon-192.png',
+            'apple_touch' => 'assets/img/odontologia/icons/apple-touch-icon.png',
+            'manifest' => 'assets/img/odontologia/icons/site.webmanifest',
+        ],
+        // Logo usado nos dados estruturados (JSON-LD) no lugar de seo.schema.logo.
+        'schema_logo' => 'assets/img/odontologia/logo-600.png',
+    ],
     'seo' => [
         'title' => 'Clínica Odontológica | Atendimento odontológico com hora marcada',
         'description' => 'Odontologia com avaliação, prevenção, estética dental e acompanhamento com comunicação clara e agenda organizada.',
