@@ -941,8 +941,13 @@ html.fx-ready .hero-media img {
 html.fx-ready .hero-media-cutout img {
   position: relative;
   display: block;
-  width: 100%;
+  /* Mesma altura máxima para todos os modelos (a do Medicare, quase quadrado): foto mais
+     alta que larga encolhe em vez de crescer para baixo e cobrir os cartões. */
+  width: auto;
+  max-width: 100%;
   height: auto;
+  max-height: min(530px, 92vw);
+  margin-inline: auto;
   border: 0;
   border-radius: 0;
   box-shadow: none;
