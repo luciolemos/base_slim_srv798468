@@ -51,7 +51,7 @@ final class HomeRoutesTest extends TestCase
     {
         $app = TestAppFactory::create([
             'base_url' => '',
-            'landing_content' => \App\Core\LandingContent::load(dirname(__DIR__), 'odontologia', 'odontologia'),
+            'landing_content' => \App\Core\LandingContent::load(dirname(__DIR__), 'veterinaria', 'veterinaria'),
         ]);
 
         $html = (string) $this->request($app, 'GET', '/')->getBody();
@@ -59,7 +59,7 @@ final class HomeRoutesTest extends TestCase
         self::assertStringNotContainsString('brand-logo', $html);
         self::assertStringNotContainsString('medicare-logo', $html);
         self::assertStringContainsString('class="navbar-logo"', $html);
-        self::assertStringContainsString('src="/assets/img/odontologia/hero-640.webp"', $html);
+        self::assertStringContainsString('src="/assets/img/veterinaria/hero-640.webp"', $html);
         self::assertStringContainsString('media="(max-width: 576px)"', $html);
         self::assertStringNotContainsString('hero-media-cutout', $html);
         self::assertStringNotContainsString('image/avif', $html);
@@ -68,8 +68,34 @@ final class HomeRoutesTest extends TestCase
         self::assertStringNotContainsString('doctor-avatar', $html);
         self::assertStringNotContainsString('proof-avatars', $html);
         self::assertStringNotContainsString('RQE RQE', $html);
-        self::assertStringContainsString('<link rel="icon" href="/assets/img/odontologia/mark.svg">', $html);
+        self::assertStringContainsString('<link rel="icon" href="/assets/img/veterinaria/mark.svg">', $html);
         self::assertStringNotContainsString('rel="manifest"', $html);
+    }
+
+    public function testOdontologiaHasSorrireBrand(): void
+    {
+        $app = TestAppFactory::create([
+            'base_url' => '',
+            'landing_content' => \App\Core\LandingContent::load(dirname(__DIR__), 'odontologia', 'odontologia'),
+        ]);
+
+        $html = (string) $this->request($app, 'GET', '/')->getBody();
+
+        self::assertStringContainsString('/assets/img/odontologia/logo.webp', $html);
+        self::assertStringContainsString('/assets/img/odontologia/logo-dark.webp', $html);
+        self::assertStringContainsString('hero-media-cutout', $html);
+        self::assertStringNotContainsString('hero-media-cutout-wide', $html);
+        self::assertStringContainsString('/assets/img/odontologia/foto-540.avif', $html);
+        self::assertStringContainsString('/assets/img/odontologia/avatar-56.webp', $html);
+        self::assertStringContainsString('/assets/img/odontologia/icons/site.webmanifest', $html);
+        self::assertStringContainsString('Dr. Paulo Exemplo', $html);
+        self::assertStringContainsString('CRO/RN 00000', $html);
+        // O recorte tem 793 px: a maior versão é a nativa, sem ampliar.
+        self::assertStringNotContainsString('foto-900', $html);
+
+        foreach (['logo.webp', 'logo-dark@2x.webp', 'logo-600.png', 'foto-793.webp', 'foto-793.avif', 'avatar-168.webp', 'icons/favicon.ico', 'icons/icon-512.png', 'icons/icon-maskable-512.png'] as $file) {
+            self::assertFileExists(dirname(__DIR__) . '/public/assets/img/odontologia/' . $file);
+        }
     }
 
     public function testPediatriaHasAllegraBrand(): void
