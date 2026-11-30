@@ -28,6 +28,7 @@ final class TestAppFactory
             'cache' => false,
             'auto_reload' => true,
         ]);
+        $twig->addExtension(new \App\Core\AssetVersionExtension(dirname(__DIR__, 2) . '/public'));
         $whatsappUrl = WhatsappLink::fromConfig([
             'app_whatsapp_number' => $config['app_whatsapp_number'] ?? '',
             'app_whatsapp_message' => $config['app_whatsapp_message'] ?? '',

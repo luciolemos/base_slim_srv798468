@@ -148,6 +148,7 @@ return static function (string $base): App {
     $twig->getEnvironment()->addGlobal('recaptcha_site_key', $recaptchaSiteKey);
     $twig->getEnvironment()->addGlobal('recaptcha_action', $recaptchaAction !== '' ? $recaptchaAction : 'contact_submit');
     $twig->getEnvironment()->addGlobal('asset_version', $assetVersion);
+    $twig->addExtension(new \App\Core\AssetVersionExtension($root . '/public'));
     $twig->getEnvironment()->addGlobal('facebook_url', $_ENV['FACEBOOK_URL'] ?? '#');
     $twig->getEnvironment()->addGlobal('instagram_url', $_ENV['INSTAGRAM_URL'] ?? '#');
     $twig->getEnvironment()->addGlobal('whatsapp_url', $whatsappUrl);

@@ -8,8 +8,8 @@
 {% if brand_logo.src|default('') %}
 <a class="navbar-brand d-flex align-items-center{{ brand_logo.dark_src|default('') ? ' has-dark-logo' : '' }}" href="{{ base_url }}/">
   <img
-    src="{{ base_url }}/{{ brand_logo.src }}"
-    {% if brand_logo.src_2x|default('') %}srcset="{{ base_url }}/{{ brand_logo.src }} 1x, {{ base_url }}/{{ brand_logo.src_2x }} 2x"{% endif %}
+    src="{{ base_url }}/{{ brand_logo.src|versioned }}"
+    {% if brand_logo.src_2x|default('') %}srcset="{{ base_url }}/{{ brand_logo.src|versioned }} 1x, {{ base_url }}/{{ brand_logo.src_2x|versioned }} 2x"{% endif %}
     alt="{{ brand_name }}"
     class="brand-logo brand-logo-light"
     width="{{ brand_logo.width }}"
@@ -18,8 +18,8 @@
   >
   {% if brand_logo.dark_src|default('') %}
   <img
-    src="{{ base_url }}/{{ brand_logo.dark_src }}"
-    {% if brand_logo.dark_src_2x|default('') %}srcset="{{ base_url }}/{{ brand_logo.dark_src }} 1x, {{ base_url }}/{{ brand_logo.dark_src_2x }} 2x"{% endif %}
+    src="{{ base_url }}/{{ brand_logo.dark_src|versioned }}"
+    {% if brand_logo.dark_src_2x|default('') %}srcset="{{ base_url }}/{{ brand_logo.dark_src|versioned }} 1x, {{ base_url }}/{{ brand_logo.dark_src_2x|versioned }} 2x"{% endif %}
     alt="{{ brand_name }}"
     class="brand-logo brand-logo-dark"
     width="{{ brand_logo.width }}"

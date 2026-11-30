@@ -10,7 +10,7 @@ return [
             'src_2x' => 'assets/img/nutricao/logo@2x.webp',
             'dark_src' => 'assets/img/nutricao/logo-dark.webp',
             'dark_src_2x' => 'assets/img/nutricao/logo-dark@2x.webp',
-            'width' => 134,
+            'width' => 128,
             'height' => 44,
         ],
         // Foto do topo (recorte com fundo transparente). Substitui hero.image.

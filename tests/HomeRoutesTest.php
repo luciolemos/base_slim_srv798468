@@ -162,8 +162,10 @@ final class HomeRoutesTest extends TestCase
         self::assertStringContainsString('<link rel="icon" href="/assets/img/medico/icons/favicon.ico" sizes="48x48 32x32 16x16">', $html);
         self::assertStringContainsString('<link rel="apple-touch-icon" href="/assets/img/medico/icons/apple-touch-icon.png">', $html);
         self::assertStringContainsString('<link rel="manifest" href="/assets/img/medico/icons/site.webmanifest">', $html);
-        self::assertStringContainsString('src="/assets/img/medico/logo.webp"', $html);
-        self::assertStringContainsString('/assets/img/medico/logo-dark@2x.webp 2x', $html);
+        // Versão pelo conteúdo do arquivo: logo trocada com o mesmo nome escapa do cache.
+        $v = substr((string) md5_file(dirname(__DIR__) . '/public/assets/img/medico/logo.webp'), 0, 8);
+        self::assertStringContainsString('src="/assets/img/medico/logo.webp?v=' . $v . '"', $html);
+        self::assertMatchesRegularExpression('#/assets/img/medico/logo-dark@2x\.webp\?v=[0-9a-f]{8} 2x#', $html);
         self::assertStringContainsString('class="navbar-brand d-flex align-items-center has-dark-logo" href="/"', $html);
         self::assertStringContainsString('src="/assets/img/medico/foto-540.webp"', $html);
         self::assertStringContainsString('type="image/avif"', $html);
@@ -630,7 +632,7 @@ final class HomeRoutesTest extends TestCase
         self::assertStringContainsString('Clínica Pediátrica | Nova solicitação de agendamento', $capturedMessage['subject'] ?? '');
         self::assertStringContainsString('Nova solicitação de agendamento', $capturedMessage['html_body'] ?? '');
         // Logo da marca do conteúdo carregado (Medicare) no topo do e-mail, pelo endereço público e com 40 px de altura.
-        self::assertMatchesRegularExpression('#<img src="http://[^"]+/pediatria/assets/img/medico/logo-600\.png" width="\d+" height="40"#', $capturedMessage['html_body'] ?? '');
+        self::assertMatchesRegularExpression('#<img src="http://[^"]+/pediatria/assets/img/medico/logo-600\.png\?v=[0-9a-f]{8}" width="\d+" height="40"#', $capturedMessage['html_body'] ?? '');
         self::assertFileDoesNotExist($this->storagePath . '/logs/contatos-fallback.log');
         self::assertFileExists($this->storagePath . '/logs/lead-events.log');
         $leadLog = file_get_contents($this->storagePath . '/logs/lead-events.log') ?: '';
