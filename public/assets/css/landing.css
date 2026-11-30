@@ -947,8 +947,16 @@ html.fx-ready .hero-media-cutout img {
   border-radius: 0;
   box-shadow: none;
   filter: drop-shadow(0 18px 28px rgba(0, 8, 20, 0.28));
-  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  /* Base e laterais se dissolvem no fundo: onde a foto corta o jaleco em linha reta
+     (mangas na borda da imagem), a sombra viraria uma faixa reta ao lado dos ombros. */
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 82%, transparent 100%),
+    linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 82%, transparent 100%),
+    linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-composite: intersect;
 }
 
 /* Foto recortada mais larga que alta (hero_image.wide): ocupa a coluna inteira e avança
