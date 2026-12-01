@@ -11,7 +11,7 @@ return [
             'src_2x' => 'assets/img/medico/logo@2x.webp',
             'dark_src' => 'assets/img/medico/logo-dark.webp',
             'dark_src_2x' => 'assets/img/medico/logo-dark@2x.webp',
-            'width' => 147,
+            'width' => 203,
             'height' => 44,
         ],
         // Foto do topo (recorte com fundo transparente). Substitui hero.image.
@@ -51,7 +51,7 @@ return [
             'width' => 56,
             'height' => 56,
         ],
-        // Favicon e ícones de atalho (cruz do logo sobre fundo branco).
+        // Favicon e ícones de atalho (cruz branca com batimento sobre o verde-petróleo da marca).
         'icons' => [
             'ico' => 'assets/img/medico/icons/favicon.ico',
             'png_192' => 'assets/img/medico/icons/icon-192.png',
