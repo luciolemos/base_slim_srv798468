@@ -131,14 +131,17 @@ Mesmo kit, em `public/assets/img/pediatria/`, ligado no bloco `brand` de `config
 - **Avatar**: rosto da pediatra (`520 × 520+350+20` na foto), sobre o pêssego `#FDEBE3`, em 56/112/168 px.
 - **Ícones**: coração com as crianças e a cruz, recortado do logo (650 px de largura, sem o pedaço do "A").
 
-## Marca da nutrição (NUTRIRE)
+## Marca da nutrição (HEALTH, antes NUTRIRE)
 
-Mesmo kit, em `public/assets/img/nutricao/`, ligado no bloco `brand` de `config/content/nutricao.php`. Originais em `resources/brand/nutricao/` (`hero.png`, `logo.png`).
+Mesmo kit, em `public/assets/img/nutricao/`, ligado no bloco `brand` de `config/content/nutricao.php`. Originais em `resources/brand/nutricao/`: a folha de identidade (`health-identidade.png`), os vetores (`svg/`), o logo em 2048 px (`logo.png`) e a foto do topo (`hero.png`).
 
-- **Foto**: nutricionista de jaleco com o logo, uma maçã na mão e uma tigela de frutas (1404 × 1108 depois do `-trim`), larguras 360 a 1260 em WebP e AVIF. Por ser mais larga que alta, usa `'wide' => true` no `hero_image`: a foto ocupa a coluna inteira (até 680 px em tablet) em vez do limite de 540 px dos recortes em pé.
-- **Logo**: alfa < 10% zerado, `-trim`, 44 e 88 px de altura; no `-dark`, só o texto verde-escuro (x ≥ 560 no original recortado) vira `#e3efe7` — a maçã, a folha e a fita dourada mantêm as cores.
-- **Avatar**: rosto do nutricionista (`440 × 440+505+50` na foto recortada), sobre `#f3f1e8`.
-- **Ícones**: maçã com a fita métrica, recortada do logo (536 px de largura, antes da linha dourada).
+- **Identidade (01/12/2026)**: a marca passou de NUTRIRE para **HEALTH**: maçã com folha e brilho, "HEALTH" e "NUTRIÇÃO" espaçado. Cores: verde folha `#2F7D3A`, verde claro `#E6F2E2`, verde musgo `#1E3320`; "NUTRIÇÃO" em `#556957`.
+- **Vetores**: o logo horizontal da folha, vetorizado por camada com OpenCV + `potrace`. `health-horizontal.svg` (claro), `health-horizontal-dark.svg` (escuro: maçã branca com o brilho em verde, nome branco, subtítulo verde claro), `health-vertical.svg` (maçã em cima, como na folha; é o logo do jaleco), `health-simbolo.svg`, `health-icone.svg` (quadrado verde arredondado com a maçã branca) e as versões sem cantos para Android e iOS.
+- **Logo**: renderizado dos SVGs no Chromium, 44 e 88 px de altura e 157 px de largura (`brand.logo.width`); `logo-600.png` com 600 × 168.
+- **Ícones**: `favicon.ico` (16, 32 e 48 px), `icon-192`/`icon-512` (arredondados), `icon-maskable-512` e `apple-touch-icon` (quadrados, sem transparência); `mark.svg` é o ícone arredondado; o manifesto usa o verde folha, o nome HEALTH e os ícones com versão.
+- **OG**: 1200 × 630, fundo verde claro, logo, "Consulta nutricional com plano personalizado" em URW Gothic e a foto recortada.
+- **Foto**: nutricionista de jaleco com uma maçã na mão e uma tigela de frutas. O logo NUTRIRE do peito do jaleco foi apagado com `cv2.inpaint` (sem tocar na gravata) e o logo vertical da HEALTH aplicado em modo multiplicar. `hero.png` é essa foto (1260 × 994); larguras 360 a 1260 em WebP e AVIF. Por ser mais larga que alta, usa `'wide' => true` no `hero_image`: a foto ocupa a coluna inteira (até 680 px em tablet) em vez do limite de 540 px dos recortes em pé.
+- **Avatar**: rosto do nutricionista (`440 × 440+505+50` na foto recortada), sobre `#f3f1e8` (o rosto não mudou).
 
 ## Marca da odontologia (SORRIRE)
 
@@ -150,7 +153,7 @@ Mesmo kit, em `public/assets/img/odontologia/`, ligado no bloco `brand` de `conf
 - **Ícones**: o dente com o sorriso dourado, recortado do logo (520 px de largura, antes do "S").
 - **Paleta** recomendada no `.env`: `APP_PALETTE="emerald"`.
 
-**Logos padronizadas (todos os modelos, 30/11/2026)**: as cinco marcas usam o mesmo desenho (símbolo à esquerda, nome em caixa alta, linha dourada e "Clínica ..." embaixo), em `resources/brand/<slug>/logo.png` (Medicare: `resources/brand/logo.png`), 2048 × 682 com fundo transparente. Ao gerar: alfa < 10% zerado e `-trim`; 44 e 88 px de altura (NUTRIRE 128, SORRIRE 139 px de largura, valor que vai em `brand.logo.width`; a MEDICARE, a ALLEGRA e a EMOTION ganharam identidade própria em 01/12/2026, veja acima); `logo-600.png` em paleta de 256 cores. No `-dark`, o texto (à direita do símbolo, vermelho < 45%) vira `#e3efe7`; na MEDICARE e na EMOTION, também o verde-escuro do símbolo (a cruz e a cabeça), que sumiria no fundo escuro. Restos de recorte apagados nos originais: o "CO" sob o símbolo da EMOTION e um traço dourado ao lado da maçã da NUTRIRE. Os ícones não mudaram (os símbolos são os mesmos).
+**Logos padronizadas (todos os modelos, 30/11/2026)**: as cinco marcas usam o mesmo desenho (símbolo à esquerda, nome em caixa alta, linha dourada e "Clínica ..." embaixo), em `resources/brand/<slug>/logo.png` (Medicare: `resources/brand/logo.png`), 2048 × 682 com fundo transparente. Ao gerar: alfa < 10% zerado e `-trim`; 44 e 88 px de altura (SORRIRE 139 px de largura, valor que vai em `brand.logo.width`; a MEDICARE, a ALLEGRA, a EMOTION e a HEALTH, antes NUTRIRE, ganharam identidade própria em 01/12/2026, veja acima); `logo-600.png` em paleta de 256 cores. No `-dark`, o texto (à direita do símbolo, vermelho < 45%) vira `#e3efe7`; na MEDICARE e na EMOTION, também o verde-escuro do símbolo (a cruz e a cabeça), que sumiria no fundo escuro. Restos de recorte apagados nos originais: o "CO" sob o símbolo da EMOTION e um traço dourado ao lado da maçã da NUTRIRE. Os ícones não mudaram (os símbolos são os mesmos).
 
 **Imagens com versão no endereço**: o logo do topo usa o filtro Twig `versioned` (`src/Core/AssetVersionExtension.php`), que acrescenta `?v=` + 8 caracteres do md5 do arquivo; o logo do e-mail recebe a mesma versão. Trocar um arquivo mantendo o nome muda o endereço, e ninguém fica com a imagem antiga do cache de 7 dias.
 

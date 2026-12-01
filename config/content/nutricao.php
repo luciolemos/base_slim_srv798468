@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 return [
-    // Marca NUTRIRE (demonstração). Originais em resources/brand/nutricao/.
+    // Marca HEALTH, antes NUTRIRE (demonstração). Originais em resources/brand/nutricao/.
     'brand' => [
         'logo' => [
             'src' => 'assets/img/nutricao/logo.webp',
             'src_2x' => 'assets/img/nutricao/logo@2x.webp',
             'dark_src' => 'assets/img/nutricao/logo-dark.webp',
             'dark_src_2x' => 'assets/img/nutricao/logo-dark@2x.webp',
-            'width' => 128,
+            'width' => 157,
             'height' => 44,
         ],
         // Foto do topo (recorte com fundo transparente). Substitui hero.image.
@@ -52,7 +52,7 @@ return [
             'width' => 56,
             'height' => 56,
         ],
-        // Favicon e ícones de atalho (maçã com a fita métrica sobre fundo branco).
+        // Favicon e ícones de atalho (maçã branca sobre o verde folha da marca).
         'icons' => [
             'ico' => 'assets/img/nutricao/icons/favicon.ico',
             'png_192' => 'assets/img/nutricao/icons/icon-192.png',
