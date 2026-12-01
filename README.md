@@ -113,10 +113,14 @@ Mesmo kit do Medicare, em `public/assets/img/psicologia/`, ligado no bloco `bran
 
 ## Marca da pediatria (ALLEGRA)
 
-Mesmo kit, em `public/assets/img/pediatria/`, ligado no bloco `brand` de `config/content/pediatria.php`. Originais em `resources/brand/pediatria/` (`hero.png`, `logo.png`).
+Mesmo kit, em `public/assets/img/pediatria/`, ligado no bloco `brand` de `config/content/pediatria.php`. Originais em `resources/brand/pediatria/`: a folha de identidade (`allegra-identidade.png`), os vetores (`svg/`), o logo em 2048 px (`logo.png`) e a foto do topo (`hero.png`).
 
-- **Foto**: pediatra com criança e ursinho, com o logo padronizado no jaleco (1366 × 1146 depois do `-trim`, alfa < 10% zerado), larguras 360 a 1260 em WebP e AVIF.
-- **Logo**: alfa < 10% zerado, `-trim`, 44 e 88 px de altura; no `-dark`, só o texto (à direita do símbolo, x ≥ 640 no original recortado) troca o azul-petróleo `#024D51` por `#e3efe7` — o cabelo do menino, do mesmo tom, fica.
+- **Identidade (01/12/2026)**: balão sorridente com "ALLEGRA" e "PEDIATRIA" espaçado. Cores: coral `#C24A2C`, pêssego claro `#FDEBE3`, cacau `#3A1F17`; "PEDIATRIA" em `#70564E`.
+- **Vetores**: o logo horizontal da folha vetorizado com o `potrace` (recorte ampliado 4×, uma camada por cor). `svg/allegra-horizontal.svg` (claro), `svg/allegra-horizontal-dark.svg` (escuro: símbolo branco com o rosto em coral, nome branco, "PEDIATRIA" pêssego), `svg/allegra-simbolo.svg`, `svg/allegra-icone.svg` (quadrado coral arredondado, símbolo branco) e `svg/allegra-icone-maskable.svg` / `svg/allegra-icone-quadrado.svg` (sem cantos, para Android e iOS).
+- **Logo**: renderizado dos SVGs no Chromium, 44 e 88 px de altura e 189 px de largura (`brand.logo.width`); `logo-600.png` com 600 × 140.
+- **Ícones**: `favicon.ico` (16, 32 e 48 px), `icon-192`/`icon-512` (ícone arredondado), `icon-maskable-512` e `apple-touch-icon` (quadrados, sem transparência). `mark.svg` é o ícone arredondado.
+- **OG**: 1200 × 630, fundo pêssego, logo, "Consulta pediátrica com hora marcada" em URW Gothic e a foto recortada.
+- **Foto**: pediatra com criança e ursinho; o logo antigo do bolso do jaleco foi apagado (preenchimento pelo tecido em volta) e o novo aplicado em modo "multiplicar", para pegar as dobras do tecido. `hero.png` é essa foto, 1260 × 1057; larguras 360 a 1260 em WebP e AVIF.
 - **Avatar**: rosto da pediatra (`520 × 520+575+15` na foto recortada), sobre `#f6ece1`.
 - **Ícones**: coração com as crianças e a cruz, recortado do logo (650 px de largura, sem o pedaço do "A").
 
@@ -139,7 +143,7 @@ Mesmo kit, em `public/assets/img/odontologia/`, ligado no bloco `brand` de `conf
 - **Ícones**: o dente com o sorriso dourado, recortado do logo (520 px de largura, antes do "S").
 - **Paleta** recomendada no `.env`: `APP_PALETTE="emerald"`.
 
-**Logos padronizadas (todos os modelos, 30/11/2026)**: as cinco marcas usam o mesmo desenho (símbolo à esquerda, nome em caixa alta, linha dourada e "Clínica ..." embaixo), em `resources/brand/<slug>/logo.png` (Medicare: `resources/brand/logo.png`), 2048 × 682 com fundo transparente. Ao gerar: alfa < 10% zerado e `-trim`; 44 e 88 px de altura (Medicare 147, EMOTION 135, ALLEGRA 143, NUTRIRE 128, SORRIRE 139 px de largura, valor que vai em `brand.logo.width`); `logo-600.png` em paleta de 256 cores. No `-dark`, o texto (à direita do símbolo, vermelho < 45%) vira `#e3efe7`; na MEDICARE e na EMOTION, também o verde-escuro do símbolo (a cruz e a cabeça), que sumiria no fundo escuro. Restos de recorte apagados nos originais: o "CO" sob o símbolo da EMOTION e um traço dourado ao lado da maçã da NUTRIRE. Os ícones não mudaram (os símbolos são os mesmos).
+**Logos padronizadas (todos os modelos, 30/11/2026)**: as cinco marcas usam o mesmo desenho (símbolo à esquerda, nome em caixa alta, linha dourada e "Clínica ..." embaixo), em `resources/brand/<slug>/logo.png` (Medicare: `resources/brand/logo.png`), 2048 × 682 com fundo transparente. Ao gerar: alfa < 10% zerado e `-trim`; 44 e 88 px de altura (Medicare 147, EMOTION 135, NUTRIRE 128, SORRIRE 139 px de largura, valor que vai em `brand.logo.width`; a ALLEGRA ganhou identidade própria em 01/12/2026, veja acima); `logo-600.png` em paleta de 256 cores. No `-dark`, o texto (à direita do símbolo, vermelho < 45%) vira `#e3efe7`; na MEDICARE e na EMOTION, também o verde-escuro do símbolo (a cruz e a cabeça), que sumiria no fundo escuro. Restos de recorte apagados nos originais: o "CO" sob o símbolo da EMOTION e um traço dourado ao lado da maçã da NUTRIRE. Os ícones não mudaram (os símbolos são os mesmos).
 
 **Imagens com versão no endereço**: o logo do topo usa o filtro Twig `versioned` (`src/Core/AssetVersionExtension.php`), que acrescenta `?v=` + 8 caracteres do md5 do arquivo; o logo do e-mail recebe a mesma versão. Trocar um arquivo mantendo o nome muda o endereço, e ninguém fica com a imagem antiga do cache de 7 dias.
 
