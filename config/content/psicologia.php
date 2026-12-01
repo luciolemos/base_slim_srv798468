@@ -10,7 +10,7 @@ return [
             'src_2x' => 'assets/img/psicologia/logo@2x.webp',
             'dark_src' => 'assets/img/psicologia/logo-dark.webp',
             'dark_src_2x' => 'assets/img/psicologia/logo-dark@2x.webp',
-            'width' => 135,
+            'width' => 202,
             'height' => 44,
         ],
         // Foto do topo (recorte com fundo transparente). Substitui hero.image.
@@ -48,7 +48,7 @@ return [
             'width' => 56,
             'height' => 56,
         ],
-        // Favicon e ícones de atalho (símbolo do logo sobre fundo branco).
+        // Favicon e ícones de atalho (coração branco com a onda sobre o rosa-malva da marca).
         'icons' => [
             'ico' => 'assets/img/psicologia/icons/favicon.ico',
             'png_192' => 'assets/img/psicologia/icons/icon-192.png',
