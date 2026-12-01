@@ -72,7 +72,7 @@ final class HomeRoutesTest extends TestCase
         self::assertStringNotContainsString('rel="manifest"', $html);
     }
 
-    public function testOdontologiaHasSorrireBrand(): void
+    public function testOdontologiaHasSmileBrand(): void
     {
         $app = TestAppFactory::create([
             'base_url' => '',
