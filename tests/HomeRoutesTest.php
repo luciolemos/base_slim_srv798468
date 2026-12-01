@@ -121,7 +121,7 @@ final class HomeRoutesTest extends TestCase
         }
     }
 
-    public function testNutricaoHasNutrireBrand(): void
+    public function testNutricaoHasHealthBrand(): void
     {
         $app = TestAppFactory::create([
             'base_url' => '',
