@@ -37,7 +37,7 @@ final class SeoMetadata
             'site_name' => $this->firstNonEmpty($seo['site_name'] ?? null, $this->brandName()),
             'twitter_card' => $this->firstNonEmpty($seo['twitter_card'] ?? null, 'summary_large_image'),
             'image' => [
-                'url' => $this->absolutePublicUrl($imageSrc),
+                'url' => $this->absolutePublicUrl($this->versionedPath($imageSrc)),
                 'width' => (int) ($image['width'] ?? 0),
                 'height' => (int) ($image['height'] ?? 0),
                 'alt' => $this->firstNonEmpty($image['alt'] ?? null, $description),
@@ -347,6 +347,23 @@ final class SeoMetadata
         }
 
         return rtrim($this->resolveOrigin(), '/') . '/';
+    }
+
+    /**
+     * Acrescenta ?v=<md5 de 8 caracteres> a um arquivo de public/, como o filtro versioned do
+     * Twig: imagem trocada com o mesmo nome (OG, logo) sai com endereço novo, e redes sociais
+     * e CDN deixam de mostrar a versão antiga.
+     */
+    private function versionedPath(string $path): string
+    {
+        $path = trim($path);
+        if ($path === '' || preg_match('~^https?://~i', $path) === 1 || str_contains($path, '?')) {
+            return $path;
+        }
+        $file = dirname(__DIR__, 2) . '/public/' . ltrim($path, '/');
+        $hash = is_file($file) ? md5_file($file) : false;
+
+        return $hash !== false ? $path . '?v=' . substr($hash, 0, 8) : $path;
     }
 
     private function absolutePublicUrl(string $path): string

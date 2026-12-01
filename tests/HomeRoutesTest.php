@@ -159,9 +159,9 @@ final class HomeRoutesTest extends TestCase
         self::assertSame(200, $response->getStatusCode());
         self::assertStringContainsString('<title>Clínica Médica | Root</title>', $html);
         self::assertStringContainsString('href="/assets/css/landing.css?v=', $html);
-        self::assertStringContainsString('<link rel="icon" href="/assets/img/medico/icons/favicon.ico" sizes="48x48 32x32 16x16">', $html);
-        self::assertStringContainsString('<link rel="apple-touch-icon" href="/assets/img/medico/icons/apple-touch-icon.png">', $html);
-        self::assertStringContainsString('<link rel="manifest" href="/assets/img/medico/icons/site.webmanifest">', $html);
+        self::assertMatchesRegularExpression('~<link rel="icon" href="/assets/img/medico/icons/favicon\.ico\?v=[0-9a-f]{8}" sizes="48x48 32x32 16x16">~', $html);
+        self::assertMatchesRegularExpression('~<link rel="apple-touch-icon" href="/assets/img/medico/icons/apple-touch-icon\\.png\?v=[0-9a-f]{8}">~', $html);
+        self::assertMatchesRegularExpression('~<link rel="manifest" href="/assets/img/medico/icons/site\\.webmanifest\?v=[0-9a-f]{8}">~', $html);
         // Versão pelo conteúdo do arquivo: logo trocada com o mesmo nome escapa do cache.
         $v = substr((string) md5_file(dirname(__DIR__) . '/public/assets/img/medico/logo.webp'), 0, 8);
         self::assertStringContainsString('src="/assets/img/medico/logo.webp?v=' . $v . '"', $html);
@@ -215,7 +215,7 @@ final class HomeRoutesTest extends TestCase
         self::assertStringContainsString('<link rel="canonical" href="http://localhost/medico/">', $decodedHtml);
         self::assertStringContainsString('<meta property="og:type" content="website">', $decodedHtml);
         self::assertStringContainsString('<meta property="og:title" content="Clínica Médica | Teste">', $decodedHtml);
-        self::assertStringContainsString('<meta property="og:image" content="http://localhost/medico/assets/img/medico/og.jpg">', $decodedHtml);
+        self::assertMatchesRegularExpression('~<meta property="og:image" content="http://localhost/medico/assets/img/medico/og\.jpg\?v=[0-9a-f]{8}">~', $decodedHtml);
         self::assertStringContainsString('<meta name="twitter:card" content="summary_large_image">', $decodedHtml);
 
         self::assertSame('https://schema.org', $structuredData['@context'] ?? null);
@@ -242,7 +242,7 @@ final class HomeRoutesTest extends TestCase
 
         self::assertSame(200, $response->getStatusCode());
         self::assertStringContainsString('<link rel="canonical" href="https://example.com/medico/">', $decodedHtml);
-        self::assertStringContainsString('<meta property="og:image" content="https://example.com/medico/assets/img/medico/og.jpg">', $decodedHtml);
+        self::assertMatchesRegularExpression('~<meta property="og:image" content="https://example\.com/medico/assets/img/medico/og\.jpg\?v=[0-9a-f]{8}">~', $decodedHtml);
         self::assertSame('https://example.com/medico/', $structuredData['@graph'][0]['url'] ?? null);
     }
 
