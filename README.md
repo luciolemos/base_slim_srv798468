@@ -127,7 +127,7 @@ Mesmo kit, em `public/assets/img/pediatria/`, ligado no bloco `brand` de `config
 - **Logo**: renderizado dos SVGs no Chromium, 44 e 88 px de altura e 189 px de largura (`brand.logo.width`); `logo-600.png` com 600 × 140.
 - **Ícones**: `favicon.ico` (16, 32 e 48 px), `icon-192`/`icon-512` (ícone arredondado), `icon-maskable-512` e `apple-touch-icon` (quadrados, sem transparência). `mark.svg` é o ícone arredondado.
 - **OG**: 1200 × 630, fundo pêssego, logo, "Consulta pediátrica com hora marcada" em URW Gothic e a foto recortada.
-- **Foto**: pediatra com criança e ursinho; o logo antigo do bolso do jaleco foi apagado (preenchimento pelo tecido em volta) e o novo aplicado em modo "multiplicar", para pegar as dobras do tecido. `hero.png` é essa foto, 1260 × 1057; larguras 360 a 1260 em WebP e AVIF.
+- **Foto**: pediatra com a criança no colo e o ursinho, recortada da original em 1141 × 1141 (proporção quadrada, como a da MEDICARE, mostrando o colo e a mão no joelho). A original veio sem transparência, sobre preto puro: a transparência foi recuperada pelo brilho da borda em relação à cor vizinha, e a borda usa a cor da vizinhança (a original tinha ruído colorido no contorno). O logo antigo do bolso do jaleco foi apagado com `cv2.inpaint` e o novo aplicado em modo multiplicar. `hero.png` é essa foto; larguras 360 a 1080 mais a nativa de 1141 (sem ampliar), em WebP e AVIF.
 - **Avatar**: rosto da pediatra (`520 × 520+575+15` na foto recortada), sobre `#f6ece1`.
 - **Ícones**: coração com as crianças e a cruz, recortado do logo (650 px de largura, sem o pedaço do "A").
 
