@@ -98,9 +98,13 @@ for w in 360 540 720 900 1080 1260; do
 done
 ```
 
-O favicon (`favicon.ico` com 16, 32 e 48 px), os ícones de atalho (`icon-192/512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`) (em `public/assets/img/medico/icons/`) e o `site.webmanifest` usam a cruz do logo sobre fundo branco, que aparece bem em abas claras e escuras. O `logo-600.png` é o logo dos dados estruturados (JSON-LD).
+**Identidade (01/12/2026)**: cruz com o traço de batimento, "MEDICARE" e "CLÍNICA MÉDICA" espaçado. Cores: verde-petróleo `#0F5E63`, menta claro `#E3F1EF`, grafite `#0B2E30`; "CLÍNICA MÉDICA" em `#4F6A6C`. Originais: a folha (`resources/brand/medicare-identidade.png`), os vetores (`resources/brand/svg/`), o logo em 2048 px (`logo.png`) e a foto (`hero.png`).
 
-O logo segue o mesmo processo em 44 px e 88 px de altura (`logo.webp` e `@2x`). A versão `-dark` troca os pixels verdes por `#e3efe7` para aparecer no tema escuro. Nichos não herdam o bloco `brand`, e o `create-landing.sh` remove o bloco, `public/assets/img/medico/` e `resources/brand/` ao gerar outra clínica.
+- **Vetores**: o logo horizontal da folha, vetorizado por camada (símbolo, nome, subtítulo) com OpenCV + `potrace`. `medicare-horizontal.svg` (claro), `medicare-horizontal-dark.svg` (escuro: cruz branca com o batimento em verde-petróleo, nome branco, subtítulo menta), `medicare-simbolo.svg`, `medicare-icone.svg` (quadrado verde-petróleo arredondado, cruz branca) e as versões sem cantos para Android e iOS.
+- **Logo**: renderizado dos SVGs no Chromium, 44 e 88 px de altura e 203 px de largura (`brand.logo.width`); `logo-600.png` com 600 × 130 é o logo dos dados estruturados (JSON-LD).
+- **Ícones** (em `public/assets/img/medico/icons/`): `favicon.ico` (16, 32 e 48 px), `icon-192`/`icon-512` (arredondados), `icon-maskable-512` e `apple-touch-icon` (quadrados, sem transparência); `mark.svg` é o ícone arredondado; o `site.webmanifest` usa o verde-petróleo.
+- **OG**: 1200 × 630, fundo menta, logo, "Atendimento médico com hora marcada" em URW Gothic e a foto recortada.
+- **Foto**: o logo antigo do bolso do jaleco foi apagado com `cv2.inpaint` (pixels com cor e o texto escuro, sem tocar no estetoscópio) e o novo aplicado em modo multiplicar. Nichos não herdam o bloco `brand`, e o `create-landing.sh` remove o bloco, `public/assets/img/medico/` e `resources/brand/` ao gerar outra clínica.
 
 ## Marca da psicologia (EMOTION)
 
@@ -143,7 +147,7 @@ Mesmo kit, em `public/assets/img/odontologia/`, ligado no bloco `brand` de `conf
 - **Ícones**: o dente com o sorriso dourado, recortado do logo (520 px de largura, antes do "S").
 - **Paleta** recomendada no `.env`: `APP_PALETTE="emerald"`.
 
-**Logos padronizadas (todos os modelos, 30/11/2026)**: as cinco marcas usam o mesmo desenho (símbolo à esquerda, nome em caixa alta, linha dourada e "Clínica ..." embaixo), em `resources/brand/<slug>/logo.png` (Medicare: `resources/brand/logo.png`), 2048 × 682 com fundo transparente. Ao gerar: alfa < 10% zerado e `-trim`; 44 e 88 px de altura (Medicare 147, EMOTION 135, NUTRIRE 128, SORRIRE 139 px de largura, valor que vai em `brand.logo.width`; a ALLEGRA ganhou identidade própria em 01/12/2026, veja acima); `logo-600.png` em paleta de 256 cores. No `-dark`, o texto (à direita do símbolo, vermelho < 45%) vira `#e3efe7`; na MEDICARE e na EMOTION, também o verde-escuro do símbolo (a cruz e a cabeça), que sumiria no fundo escuro. Restos de recorte apagados nos originais: o "CO" sob o símbolo da EMOTION e um traço dourado ao lado da maçã da NUTRIRE. Os ícones não mudaram (os símbolos são os mesmos).
+**Logos padronizadas (todos os modelos, 30/11/2026)**: as cinco marcas usam o mesmo desenho (símbolo à esquerda, nome em caixa alta, linha dourada e "Clínica ..." embaixo), em `resources/brand/<slug>/logo.png` (Medicare: `resources/brand/logo.png`), 2048 × 682 com fundo transparente. Ao gerar: alfa < 10% zerado e `-trim`; 44 e 88 px de altura (EMOTION 135, NUTRIRE 128, SORRIRE 139 px de largura, valor que vai em `brand.logo.width`; a MEDICARE e a ALLEGRA ganharam identidade própria em 01/12/2026, veja acima); `logo-600.png` em paleta de 256 cores. No `-dark`, o texto (à direita do símbolo, vermelho < 45%) vira `#e3efe7`; na MEDICARE e na EMOTION, também o verde-escuro do símbolo (a cruz e a cabeça), que sumiria no fundo escuro. Restos de recorte apagados nos originais: o "CO" sob o símbolo da EMOTION e um traço dourado ao lado da maçã da NUTRIRE. Os ícones não mudaram (os símbolos são os mesmos).
 
 **Imagens com versão no endereço**: o logo do topo usa o filtro Twig `versioned` (`src/Core/AssetVersionExtension.php`), que acrescenta `?v=` + 8 caracteres do md5 do arquivo; o logo do e-mail recebe a mesma versão. Trocar um arquivo mantendo o nome muda o endereço, e ninguém fica com a imagem antiga do cache de 7 dias.
 
