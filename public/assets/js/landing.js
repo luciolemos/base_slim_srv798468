@@ -139,7 +139,7 @@
   // Palette switcher (front-only)
   const paletteLink = document.querySelector("link[data-palette-link]");
   const paletteButtons = Array.from(document.querySelectorAll("[data-palette-btn]"));
-  const fallbackAllowedPalettes = ["blue", "red", "emerald", "amber", "violet"];
+  const fallbackAllowedPalettes = ["blue", "red", "emerald", "amber", "violet", "teal", "coral", "green"];
   const parseAllowedPalettes = () => {
     if (paletteLink) {
       const fromData = paletteLink.getAttribute("data-palette-allowed");
