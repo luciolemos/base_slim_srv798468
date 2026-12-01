@@ -10,7 +10,7 @@ return [
             'src_2x' => 'assets/img/pediatria/logo@2x.webp',
             'dark_src' => 'assets/img/pediatria/logo-dark.webp',
             'dark_src_2x' => 'assets/img/pediatria/logo-dark@2x.webp',
-            'width' => 143,
+            'width' => 189,
             'height' => 44,
         ],
         // Foto do topo (recorte com fundo transparente). Substitui hero.image.
@@ -50,7 +50,7 @@ return [
             'width' => 56,
             'height' => 56,
         ],
-        // Favicon e ícones de atalho (coração com as crianças sobre fundo branco).
+        // Favicon e ícones de atalho (balão sorridente branco sobre o coral da marca).
         'icons' => [
             'ico' => 'assets/img/pediatria/icons/favicon.ico',
             'png_192' => 'assets/img/pediatria/icons/icon-192.png',

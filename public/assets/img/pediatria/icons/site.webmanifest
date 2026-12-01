@@ -1,10 +1,10 @@
 {
-  "name": "ALLEGRA Clínica de Pediatria",
+  "name": "ALLEGRA Pediatria",
   "short_name": "ALLEGRA",
   "start_url": "../../../../",
   "display": "browser",
   "background_color": "#ffffff",
-  "theme_color": "#0b0f19",
+  "theme_color": "#C24A2C",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
