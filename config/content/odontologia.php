@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 return [
-    // Marca SORRIRE (demonstração). Originais em resources/brand/odontologia/.
+    // Marca SMILE, antes SORRIRE (demonstração). Originais em resources/brand/odontologia/.
     'brand' => [
         'logo' => [
             'src' => 'assets/img/odontologia/logo.webp',
             'src_2x' => 'assets/img/odontologia/logo@2x.webp',
             'dark_src' => 'assets/img/odontologia/logo-dark.webp',
             'dark_src_2x' => 'assets/img/odontologia/logo-dark@2x.webp',
-            'width' => 139,
+            'width' => 145,
             'height' => 44,
         ],
         // Foto do topo (recorte com fundo transparente). Substitui hero.image.
