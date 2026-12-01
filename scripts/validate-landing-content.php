@@ -150,7 +150,7 @@ $presetsPath = $projectRoot . '/config/presets/niches.php';
 $presets = is_file($presetsPath) ? require $presetsPath : [];
 $presets = is_array($presets) ? $presets : [];
 
-$allowedPalettes = ['blue', 'red', 'emerald', 'amber', 'violet'];
+$allowedPalettes = ['blue', 'red', 'emerald', 'amber', 'violet', 'teal', 'coral', 'green'];
 $allowedTypography = ['clinical', 'family', 'premium', 'warm', 'technical'];
 $allowedSchemaTypes = [
     'Dentist',

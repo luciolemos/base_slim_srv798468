@@ -96,7 +96,7 @@
     data-palette-base="{{ base_url }}/assets/css/palettes"
     data-palette-version="{{ asset_version|default('1')|e('html_attr') }}"
     data-palette-default="{{ palette ?? app_palette ?? 'blue' }}"
-      data-palette-allowed="{{ (allowed_palettes ?? ['blue', 'red', 'emerald', 'amber', 'violet'])|json_encode|e('html_attr') }}"
+      data-palette-allowed="{{ (allowed_palettes ?? ['blue', 'red', 'emerald', 'amber', 'violet', 'teal', 'coral', 'green'])|json_encode|e('html_attr') }}"
   >
   {# Pré-carrega outras paletas só quando o seletor está visível (troca instantânea). #}
   {% if show_palette_selector ?? false %}
@@ -143,7 +143,7 @@
 window.APP = {
   baseUrl: "{{ base_url }}",
    env: "{{ app_env ?? 'prod' }}",
-   allowedPalettes: {{ (allowed_palettes ?? ['blue', 'red', 'emerald', 'amber', 'violet'])|json_encode|raw }},
+   allowedPalettes: {{ (allowed_palettes ?? ['blue', 'red', 'emerald', 'amber', 'violet', 'teal', 'coral', 'green'])|json_encode|raw }},
    recaptcha: {
      enabled: {{ (recaptcha_enabled ?? false) ? 'true' : 'false' }},
      siteKey: "{{ recaptcha_site_key|default('')|e('js') }}",

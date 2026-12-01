@@ -30,7 +30,7 @@ Options:
   --base-dir DIR           Diretório base quando --target não for informado. Default: /var/www
   --name NAME              Nome público da landing. Default: slug em formato título
   --mark TEXT              Marca curta no nav/favicon textual. Default: primeira letra do nome
-  --palette VALUE          Paleta inicial: blue, red, emerald, amber ou violet. Default: preset do nicho ou blue
+  --palette VALUE          Paleta inicial: blue, red, emerald, amber, violet, teal, coral ou green. Default: preset do nicho ou blue
   --request-prefix VALUE   Prefixo de protocolo, por exemplo PED, VET, ODO. Default: preset do nicho ou slug em maiúsculas
   --list-presets           Lista os presets cadastrados e o conteúdo ativo esperado
   --no-verify              Não executa validação strict automática após gerar
@@ -43,7 +43,7 @@ USAGE
 
 is_allowed_palette() {
   case "$1" in
-    blue|red|emerald|amber|violet) return 0 ;;
+    blue|red|emerald|amber|violet|teal|coral|green) return 0 ;;
     *) return 1 ;;
   esac
 }

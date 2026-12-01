@@ -492,6 +492,27 @@ final class HomeRoutesTest extends TestCase
         self::assertStringNotContainsString('rel="prefetch" href="/medico/assets/css/palettes/emerald.css', $html);
     }
 
+    public function testBrandPalettesTealCoralGreenAreAvailable(): void
+    {
+        $app = TestAppFactory::create([
+            'palette' => 'blue',
+            'base_url' => '/medico',
+            'show_palette_selector' => true,
+        ]);
+        preg_match_all('/--[a-z0-9-]+(?=:)/', (string) file_get_contents(dirname(__DIR__) . '/public/assets/css/palettes/blue.css'), $blueVars);
+
+        foreach (['teal', 'coral', 'green'] as $palette) {
+            $html = (string) $this->request($app, 'GET', '/medico/?palette=' . $palette)->getBody();
+
+            self::assertMatchesRegularExpression('#href="/medico/assets/css/palettes/' . $palette . '\.css\?v=[^"]*"\s+rel="stylesheet"\s+id="paletteStylesheet"#', $html);
+            self::assertStringContainsString('palette-dot-' . $palette . ' active', $html);
+
+            // Mesmas variáveis das outras paletas: nenhuma parte da página fica sem cor.
+            preg_match_all('/--[a-z0-9-]+(?=:)/', (string) file_get_contents(dirname(__DIR__) . '/public/assets/css/palettes/' . $palette . '.css'), $vars);
+            self::assertSame($blueVars[0], $vars[0], $palette);
+        }
+    }
+
     public function testHomeRendersRecaptchaAssetsWhenEnabled(): void
     {
         $app = TestAppFactory::create([

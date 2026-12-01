@@ -16,7 +16,7 @@ use Slim\Views\Twig;
 
 final class HomeController
 {
-    private const ALLOWED_PALETTES     = ['blue', 'red', 'emerald', 'amber', 'violet'];
+    private const ALLOWED_PALETTES     = ['blue', 'red', 'emerald', 'amber', 'violet', 'teal', 'coral', 'green'];
     private const CSRF_SESSION_KEY     = 'contact_csrf_token';
     private const FORM_FLASH_KEY       = 'form_flash';
     private const HONEYPOT_FIELD       = 'website';

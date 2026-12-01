@@ -16,7 +16,7 @@ BASE_DIR="/var/www"
 DRY_RUN=0
 FROM_FILE=""
 
-ALLOWED="blue red emerald amber violet"
+ALLOWED="blue red emerald amber violet teal coral green"
 
 usage() {
   cat <<USAGE
@@ -30,7 +30,7 @@ Options:
   --help           Show this help
 
 Allowed palettes:
-  blue, red, emerald, amber, violet
+  blue, red, emerald, amber, violet, teal, coral, green
 USAGE
 }
 

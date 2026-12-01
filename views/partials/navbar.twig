@@ -35,13 +35,16 @@
         <div class="nav-actions d-flex align-items-stretch align-items-lg-center gap-2 mt-3 mt-lg-0 ms-lg-3">
           {% if show_palette_selector ?? false %}
           {% set active_palette = palette ?? app_palette ?? 'blue' %}
-          {% set palettes = allowed_palettes ?? ['blue', 'red', 'emerald', 'amber', 'violet'] %}
+          {% set palettes = allowed_palettes ?? ['blue', 'red', 'emerald', 'amber', 'violet', 'teal', 'coral', 'green'] %}
           {% set palette_labels = {
             'blue': 'azul',
             'red': 'vermelha',
             'emerald': 'esmeralda',
             'amber': 'ambar',
-            'violet': 'violeta'
+            'violet': 'violeta',
+            'teal': 'verde-azulada',
+            'coral': 'coral',
+            'green': 'verde'
           } %}
           <div class="palette-swatches palette-swatches-inline" role="group" aria-label="Selecionar paleta de cores">
             {% for palette_name in palettes %}
