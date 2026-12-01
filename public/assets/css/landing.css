@@ -299,6 +299,9 @@ pre,
 .palette-dot-emerald { background: linear-gradient(135deg, rgb(97, 235, 186), rgb(23, 158, 127)); }
 .palette-dot-amber { background: linear-gradient(135deg, rgb(255, 211, 117), rgb(220, 122, 42)); }
 .palette-dot-violet { background: linear-gradient(135deg, rgb(179, 158, 255), rgb(98, 78, 214)); }
+.palette-dot-teal { background: linear-gradient(135deg, rgb(104, 227, 228), rgb(30, 135, 151)); }
+.palette-dot-coral { background: linear-gradient(135deg, rgb(255, 148, 120), rgb(220, 69, 42)); }
+.palette-dot-green { background: linear-gradient(135deg, rgb(111, 221, 123), rgb(37, 144, 62)); }
 
 .palette-dot:focus-visible {
   outline: 0;

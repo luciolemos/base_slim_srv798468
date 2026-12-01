@@ -1,0 +1,28 @@
+:root {
+  --bg0: #14292a;
+  --bg1: #1c3637;
+  --bg2: #244547;
+  --gradA: 104, 227, 228;
+  --gradB: 52, 185, 193;
+  --gradC: 30, 135, 151;
+  --stroke: rgba(25, 98, 111, 0.24);
+  --stroke-soft: rgba(25, 98, 111, 0.17);
+  --surface-rgb: 22, 44, 45;
+  --surface-low-rgb: 16, 32, 33;
+  --surface-deep-rgb: 11, 21, 21;
+}
+
+html[data-theme="light"] body {
+  --light-accent-rgb: 32, 111, 108;
+  --light-accent-strong-rgb: 8, 44, 41;
+  --light-bg0: #effaf8;
+  --light-bg1: #e5f7f4;
+  --light-bg2: #d7f1eb;
+  --light-surface-rgb: 237, 248, 245;
+  --light-surface-strong-rgb: 226, 243, 239;
+  --light-muted-rgb: 29, 85, 80;
+  --light-muted-mobile-rgb: 27, 81, 76;
+  --light-muted-tablet-rgb: 25, 77, 73;
+  --light-check-rgb: 33, 138, 88;
+  --light-success-strong-rgb: 9, 72, 44;
+}
