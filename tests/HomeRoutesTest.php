@@ -116,7 +116,7 @@ final class HomeRoutesTest extends TestCase
         self::assertStringContainsString('/assets/img/pediatria/icons/site.webmanifest', $html);
         self::assertStringContainsString('RQE 00000', $html);
 
-        foreach (['logo.webp', 'logo-dark@2x.webp', 'foto-1141.webp', 'avatar-168.webp', 'icons/favicon.ico', 'icons/icon-512.png'] as $file) {
+        foreach (['logo.webp', 'logo-dark@2x.webp', 'foto-1137.webp', 'avatar-168.webp', 'icons/favicon.ico', 'icons/icon-512.png'] as $file) {
             self::assertFileExists(dirname(__DIR__) . '/public/assets/img/pediatria/' . $file);
         }
     }
