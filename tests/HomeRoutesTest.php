@@ -47,6 +47,33 @@ final class HomeRoutesTest extends TestCase
         self::assertMatchesRegularExpression('/name="csrf_token" value="[a-f0-9]{64}"/', $html);
     }
 
+    public function testFaviconAtRootServesNicheIcon(): void
+    {
+        $root = dirname(__DIR__);
+        foreach (['landing' => 'medico', 'psicologia' => 'psicologia', 'odontologia' => 'odontologia', 'pediatria' => 'pediatria', 'nutricao' => 'nutricao'] as $content => $folder) {
+            $app = TestAppFactory::create([
+                'base_url' => '',
+                'landing_content' => \App\Core\LandingContent::load($root, $content, $content),
+            ]);
+
+            $response = $this->request($app, 'GET', '/favicon.ico');
+
+            self::assertSame(200, $response->getStatusCode(), $content);
+            self::assertSame('image/x-icon', $response->getHeaderLine('Content-Type'));
+            self::assertStringEqualsFile($root . "/public/assets/img/{$folder}/icons/favicon.ico", (string) $response->getBody());
+        }
+    }
+
+    public function testFaviconIsNotFoundForNicheWithoutOwnBrand(): void
+    {
+        $app = TestAppFactory::create([
+            'base_url' => '',
+            'landing_content' => \App\Core\LandingContent::load(dirname(__DIR__), 'veterinaria', 'veterinaria'),
+        ]);
+
+        self::assertSame(404, $this->request($app, 'GET', '/favicon.ico')->getStatusCode());
+    }
+
     public function testNicheWithoutOwnBrandShowsMarkAndNameInsteadOfLogo(): void
     {
         $app = TestAppFactory::create([

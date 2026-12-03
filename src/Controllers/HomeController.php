@@ -31,6 +31,26 @@ final class HomeController
     ) {
     }
 
+    /**
+     * Ícone do nicho para quem pede /favicon.ico direto. Nas demonstrações da Hostinger quem
+     * responde é a regra do .htaccess da raiz; esta rota cobre os outros ambientes.
+     */
+    public function favicon(Request $request, Response $response): Response
+    {
+        $icon = (string) ($this->landingContent()['brand']['icons']['ico'] ?? '');
+        $file = dirname(__DIR__, 2) . '/public/' . ltrim($icon, '/');
+        $contents = $icon !== '' && is_file($file) ? file_get_contents($file) : false;
+        if ($contents === false) {
+            return $response->withStatus(404);
+        }
+
+        $response->getBody()->write($contents);
+
+        return $response
+            ->withHeader('Content-Type', 'image/x-icon')
+            ->withHeader('Cache-Control', 'public, max-age=604800');
+    }
+
     public function home(Request $request, Response $response): Response
     {
         $queryParams = $request->getQueryParams();
