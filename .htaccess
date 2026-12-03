@@ -52,4 +52,13 @@ Options -Indexes
 
 RewriteEngine On
 RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+
+# /favicon.ico pedido direto na raiz (robôs, leitores de link): o ícone do nicho, pelo subdomínio.
+# Na Hostinger esse endereço só funciona se cair num arquivo: levado ao index.php, o servidor
+# responde com a 404 dele. Site novo na Hostinger: acrescente o domínio aqui.
+RewriteCond %{HTTP_HOST} ^medicina\. [NC]
+RewriteRule ^favicon\.ico$ public/assets/img/medico/icons/favicon.ico [L]
+RewriteCond %{HTTP_HOST} ^(psicologia|odontologia|pediatria|nutricao)\. [NC]
+RewriteRule ^favicon\.ico$ public/assets/img/%1/icons/favicon.ico [L]
+
 RewriteRule ^(.*)$ public/index.php [L]
