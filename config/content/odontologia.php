@@ -81,8 +81,8 @@ return [
     // Código de Ética Odontológica (CFO): anúncios trazem nome e CRO do responsável técnico.
     'clinic' => [
         'address' => [
-            'street' => 'Rua Exemplo, nº 100',
-            'district' => 'Centro',
+            'street' => 'Condomínio Central Park, nº 255',
+            'district' => 'Neópolis',
             'city' => 'Natal',
             'region' => 'RN',
             'postal_code' => '',
