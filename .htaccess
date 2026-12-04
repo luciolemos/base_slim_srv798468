@@ -56,9 +56,16 @@ RewriteRule ^assets/(.*)$ public/assets/$1 [L]
 # /favicon.ico pedido direto na raiz (robôs, leitores de link): o ícone do nicho, pelo subdomínio.
 # Na Hostinger esse endereço só funciona se cair num arquivo: levado ao index.php, o servidor
 # responde com a 404 dele. Site novo na Hostinger: acrescente o domínio aqui.
-RewriteCond %{HTTP_HOST} ^medicina\. [NC]
+# Cada demonstração responde pelo nicho e pela marca (medicina e medicare, por exemplo).
+RewriteCond %{HTTP_HOST} ^(medicina|medicare)\. [NC]
 RewriteRule ^favicon\.ico$ public/assets/img/medico/icons/favicon.ico [L]
-RewriteCond %{HTTP_HOST} ^(psicologia|odontologia|pediatria|nutricao)\. [NC]
-RewriteRule ^favicon\.ico$ public/assets/img/%1/icons/favicon.ico [L]
+RewriteCond %{HTTP_HOST} ^(psicologia|emotion)\. [NC]
+RewriteRule ^favicon\.ico$ public/assets/img/psicologia/icons/favicon.ico [L]
+RewriteCond %{HTTP_HOST} ^(odontologia|smile)\. [NC]
+RewriteRule ^favicon\.ico$ public/assets/img/odontologia/icons/favicon.ico [L]
+RewriteCond %{HTTP_HOST} ^(pediatria|allegra)\. [NC]
+RewriteRule ^favicon\.ico$ public/assets/img/pediatria/icons/favicon.ico [L]
+RewriteCond %{HTTP_HOST} ^(nutricao|health)\. [NC]
+RewriteRule ^favicon\.ico$ public/assets/img/nutricao/icons/favicon.ico [L]
 
 RewriteRule ^(.*)$ public/index.php [L]
