@@ -26,8 +26,8 @@ return [
     // CFMV: estabelecimentos veterinários informam o responsável técnico e o CRMV.
     'clinic' => [
         'address' => [
-            'street' => 'Rua Exemplo, nº 100',
-            'district' => 'Centro',
+            'street' => 'Condomínio Central Park, nº 255',
+            'district' => 'Neópolis',
             'city' => 'Natal',
             'region' => 'RN',
             'postal_code' => '',

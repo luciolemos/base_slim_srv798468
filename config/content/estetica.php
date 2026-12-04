@@ -26,8 +26,8 @@ return [
     // Procedimentos estéticos invasivos exigem responsável técnico habilitado (CRM); informe nome e registro.
     'clinic' => [
         'address' => [
-            'street' => 'Rua Exemplo, nº 100',
-            'district' => 'Centro',
+            'street' => 'Condomínio Central Park, nº 255',
+            'district' => 'Neópolis',
             'city' => 'Natal',
             'region' => 'RN',
             'postal_code' => '',

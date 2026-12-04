@@ -83,8 +83,8 @@ return [
     // Resolução CFM nº 2.336/2023: nome do diretor técnico com CRM e RQE da especialidade anunciada.
     'clinic' => [
         'address' => [
-            'street' => 'Rua Exemplo, nº 100',
-            'district' => 'Centro',
+            'street' => 'Condomínio Central Park, nº 255',
+            'district' => 'Neópolis',
             'city' => 'Natal',
             'region' => 'RN',
             'postal_code' => '',

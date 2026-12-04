@@ -85,8 +85,8 @@ return [
     // Código de Ética do Nutricionista (CFN): divulgação traz nome e número do CRN.
     'clinic' => [
         'address' => [
-            'street' => 'Rua Exemplo, nº 100',
-            'district' => 'Centro',
+            'street' => 'Condomínio Central Park, nº 255',
+            'district' => 'Neópolis',
             'city' => 'Natal',
             'region' => 'RN',
             'postal_code' => '',
