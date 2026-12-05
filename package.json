@@ -2,6 +2,6 @@
   "name": "health-landing-e2e",
   "private": true,
   "devDependencies": {
-    "@playwright/test": "1.53.0"
+    "@playwright/test": "1.65.2"
   }
 }
