@@ -214,6 +214,9 @@ final class SeoMetadata
         $urls[] = $this->config['facebook_url'] ?? '';
         $urls[] = $this->config['instagram_url'] ?? '';
         $urls[] = $this->config['x_url'] ?? '';
+        $urls[] = $this->config['tiktok_url'] ?? '';
+        $urls[] = $this->config['youtube_url'] ?? '';
+        $urls[] = $this->config['linkedin_url'] ?? '';
 
         $clean = [];
         foreach ($urls as $url) {

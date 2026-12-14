@@ -152,6 +152,7 @@ return static function (string $base): App {
     $twig->getEnvironment()->addGlobal('facebook_url', $_ENV['FACEBOOK_URL'] ?? '#');
     $twig->getEnvironment()->addGlobal('instagram_url', $_ENV['INSTAGRAM_URL'] ?? '#');
     $twig->getEnvironment()->addGlobal('whatsapp_url', $whatsappUrl);
+    $twig->getEnvironment()->addGlobal('social_urls', \App\Core\SocialLinks::fromEnv($_ENV, $whatsappUrl));
     $twig->getEnvironment()->addGlobal('csp_nonce', $cspNonce);
 
     $recaptchaVerifier = new RecaptchaVerifier([
@@ -218,6 +219,9 @@ return static function (string $base): App {
         'x_url'                => $_ENV['X_URL'] ?? '#',
         'facebook_url'         => $_ENV['FACEBOOK_URL'] ?? '#',
         'instagram_url'        => $_ENV['INSTAGRAM_URL'] ?? '#',
+        'tiktok_url'           => $_ENV['TIKTOK_URL'] ?? '',
+        'youtube_url'          => $_ENV['YOUTUBE_URL'] ?? '',
+        'linkedin_url'         => $_ENV['LINKEDIN_URL'] ?? '',
         'whatsapp_url'         => $whatsappUrl,
     ], $recaptchaVerifier, $rateLimiter, $mailer, $leadLogger);
 

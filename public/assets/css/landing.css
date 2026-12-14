@@ -685,7 +685,9 @@ button:active {
 
 /* Canais no rodapé: botões com ícone na cor da paleta, nome da rede e uma frase. */
 .footer-social {
-  flex-shrink: 0;
+  /* Até três botões por linha; com mais redes, quebra em novas linhas sem apertar o texto ao lado. */
+  flex: 0 1 36.5rem;
+  min-width: 0;
 }
 
 .footer-social-title {
