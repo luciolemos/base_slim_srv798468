@@ -61,6 +61,7 @@ url("./fonts/bootstrap-icons.woff?dd67030699838ea613ee6dbda90effa6") format("wof
 .bi-instagram::before { content: "\f437"; }
 .bi-journal-check::before { content: "\f43e"; }
 .bi-journal-text::before { content: "\f444"; }
+.bi-linkedin::before { content: "\f472"; }
 .bi-map::before { content: "\f47f"; }
 .bi-moon-stars::before { content: "\f496"; }
 .bi-palette2::before { content: "\f4b2"; }
@@ -76,4 +77,7 @@ url("./fonts/bootstrap-icons.woff?dd67030699838ea613ee6dbda90effa6") format("wof
 .bi-stars::before { content: "\f589"; }
 .bi-suit-heart::before { content: "\f59e"; }
 .bi-sun::before { content: "\f5a2"; }
+.bi-tiktok::before { content: "\f6cc"; }
+.bi-twitter-x::before { content: "\f8db"; }
 .bi-whatsapp::before { content: "\f618"; }
+.bi-youtube::before { content: "\f62b"; }

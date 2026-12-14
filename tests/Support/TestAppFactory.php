@@ -49,6 +49,7 @@ final class TestAppFactory
         $twig->getEnvironment()->addGlobal('recaptcha_action', $config['recaptcha_action'] ?? 'contact_submit');
         $twig->getEnvironment()->addGlobal('instagram_url', $config['instagram_url'] ?? '#');
         $twig->getEnvironment()->addGlobal('whatsapp_url', $whatsappUrl);
+        $twig->getEnvironment()->addGlobal('social_urls', \App\Core\SocialLinks::fromEnv($config['social_env'] ?? [], $whatsappUrl));
         $twig->getEnvironment()->addGlobal('csp_nonce', $config['csp_nonce'] ?? 'test-nonce-aaaa');
 
         $recaptchaVerifier = new RecaptchaVerifier([

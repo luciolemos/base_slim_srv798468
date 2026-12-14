@@ -3,13 +3,18 @@
 {% set clinic_address = clinic.address|default({}) %}
 {% set clinic_responsible = clinic.responsible|default({}) %}
 {# Canais da clínica no rodapé: botões grandes com nome e uma frase, na cor da paleta.
-   Instagram primeiro (é onde o paciente mais confere o trabalho do profissional). #}
+   Cada rede aparece quando a variável dela no .env tem um endereço (src/Core/SocialLinks.php);
+   vazia, desliga. Instagram primeiro (é onde o paciente mais confere o trabalho do profissional). #}
 {% set social_links = [
-  {'href': instagram_url|default(''), 'icon': 'instagram', 'label': 'Instagram', 'hint': 'Dicas e novidades'},
-  {'href': whatsapp_url|default(''), 'icon': 'whatsapp', 'label': 'WhatsApp', 'hint': 'Tire suas dúvidas'},
-  {'href': facebook_url|default(''), 'icon': 'facebook', 'label': 'Facebook', 'hint': 'Avisos e novidades'}
+  {'href': social_urls.instagram|default(''), 'icon': 'instagram', 'label': 'Instagram', 'hint': 'Dicas e novidades'},
+  {'href': social_urls.whatsapp|default(''), 'icon': 'whatsapp', 'label': 'WhatsApp', 'hint': 'Tire suas dúvidas'},
+  {'href': social_urls.facebook|default(''), 'icon': 'facebook', 'label': 'Facebook', 'hint': 'Avisos e novidades'},
+  {'href': social_urls.tiktok|default(''), 'icon': 'tiktok', 'label': 'TikTok', 'hint': 'Vídeos curtos'},
+  {'href': social_urls.youtube|default(''), 'icon': 'youtube', 'label': 'YouTube', 'hint': 'Vídeos e orientações'},
+  {'href': social_urls.linkedin|default(''), 'icon': 'linkedin', 'label': 'LinkedIn', 'hint': 'Perfil profissional'},
+  {'href': social_urls.x|default(''), 'icon': 'twitter-x', 'label': 'X', 'hint': 'Notícias e avisos'}
 ] %}
-{% set active_social = social_links|filter(s => s.href and s.href != '#') %}
+{% set active_social = social_links|filter(s => s.href) %}
 
 <footer class="footer mt-5">
   <div class="container">
