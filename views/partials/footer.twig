@@ -2,11 +2,14 @@
 {% set clinic = landing_content.clinic|default({}) %}
 {% set clinic_address = clinic.address|default({}) %}
 {% set clinic_responsible = clinic.responsible|default({}) %}
+{# Canais da clínica no rodapé: botões grandes com nome e uma frase, na cor da paleta.
+   Instagram primeiro (é onde o paciente mais confere o trabalho do profissional). #}
 {% set social_links = [
-  {'href': facebook_url|default(''), 'icon': 'facebook', 'label': 'Facebook'},
-  {'href': instagram_url|default(''), 'icon': 'instagram', 'label': 'Instagram'},
-  {'href': whatsapp_url|default(''), 'icon': 'whatsapp', 'label': 'WhatsApp'}
+  {'href': instagram_url|default(''), 'icon': 'instagram', 'label': 'Instagram', 'hint': 'Dicas e novidades'},
+  {'href': whatsapp_url|default(''), 'icon': 'whatsapp', 'label': 'WhatsApp', 'hint': 'Tire suas dúvidas'},
+  {'href': facebook_url|default(''), 'icon': 'facebook', 'label': 'Facebook', 'hint': 'Avisos e novidades'}
 ] %}
+{% set active_social = social_links|filter(s => s.href and s.href != '#') %}
 
 <footer class="footer mt-5">
   <div class="container">
@@ -39,15 +42,25 @@
         {% endif %}
       </div>
 
-      <nav class="footer-social" aria-label="Redes sociais">
-        {% for social in social_links %}
-          {% if social.href and social.href != '#' %}
-            <a class="footer-link" href="{{ social.href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.label }}">
-              <i class="bi bi-{{ social.icon }}"></i>
-            </a>
-          {% endif %}
-        {% endfor %}
-      </nav>
+      {% if active_social is not empty %}
+        <nav class="footer-social" aria-labelledby="footer-social-title">
+          <p class="footer-social-title" id="footer-social-title">{{ footer_content.social_title|default('Acompanhe a clínica') }}</p>
+          <ul class="footer-social-list">
+            {% for social in active_social %}
+              <li>
+                <a class="footer-social-link" href="{{ social.href }}" target="_blank" rel="noopener noreferrer">
+                  <span class="footer-social-icon" aria-hidden="true"><i class="bi bi-{{ social.icon }}"></i></span>
+                  <span class="footer-social-text">
+                    <strong>{{ social.label }}</strong>
+                    <small>{{ social.hint }}</small>
+                  </span>
+                  <span class="visually-hidden">(abre em nova aba)</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
     </div>
 
     <div class="footer-note small">
