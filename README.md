@@ -21,8 +21,7 @@ Copie `.env.example` para `.env` e ajuste:
 - `APP_BASE`: subcaminho de publicação, por exemplo `/medico`, `/pediatria` ou `/odontologia`.
 - `APP_PALETTE`: paleta padrão da landing (`blue`, `red`, `emerald`, `amber`, `violet`, `teal`, `coral` ou `green`). As três últimas acompanham as marcas (01/12/2026): `teal` (verde-azulado) para a MEDICARE, `coral` para a ALLEGRA e `green` (verde folha) para a HEALTH; a SMILE usa `blue` e a EMOTION, `red`. Foram geradas girando o tom da `emerald` (teal e green) e da `amber` (coral), com as cores de estado (checks verdes) mantidas; na coral, o tom claro do degradê foi puxado para o rosa, porque o brilho animado do topo o deixava amarelado. Cada paleta (`public/assets/css/palettes/*.css`) define, para o tema escuro, o fundo (`--bg0/1/2`), os destaques (`--gradA/B/C`), as bordas e o tom das superfícies (`--surface-rgb`, `--surface-low-rgb`, `--surface-deep-rgb`), do qual saem navbar, cards, vidro, pílulas e rodapé. Os blocos `html[data-niche=…]` do `landing.css` cuidam só de fontes e detalhes do nicho, nunca dessas cores.
 - `APP_SHOW_PALETTE_SELECTOR`: use `true` em catálogo/demo para mostrar o seletor de cores; mantenha `false` na landing final.
-- Redes no rodapé (bloco "Acompanhe a clínica"): `INSTAGRAM_URL`, `FACEBOOK_URL`, `TIKTOK_URL`, `YOUTUBE_URL`, `LINKEDIN_URL` e `X_URL`. Cada rede vira um botão quando a variável tem o endereço do perfil; vazia, com `#` ou com o texto de exemplo (`seu-perfil`) fica escondida. Ordem: Instagram, WhatsApp, Facebook, TikTok, YouTube, LinkedIn, X (`src/Core/SocialLinks.php`). Os endereços preenchidos também entram no `sameAs` dos dados estruturados.
-- `SOCIAL_WHATSAPP`: `false` tira o WhatsApp só do rodapé (o botão flutuante continua); qualquer outro valor mantém.
+- Redes sociais do rodapé: `INSTAGRAM_URL`, `FACEBOOK_URL`, `TIKTOK_URL`, `YOUTUBE_URL`, `LINKEDIN_URL`, `X_URL` e `SOCIAL_WHATSAPP`. Ver "Redes sociais no rodapé", abaixo.
 - `APP_WHATSAPP_NUMBER` e `APP_WHATSAPP_MESSAGE`: número e mensagem inicial usados para gerar o link oficial de WhatsApp.
 - `WHATSAPP_URL`: fallback legado de WhatsApp quando `APP_WHATSAPP_NUMBER` estiver vazio.
 - `CONTACT_TO` e `CONTACT_FROM`: emails usados pelo formulário.
@@ -34,6 +33,35 @@ Copie `.env.example` para `.env` e ajuste:
 - `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY`, `RECAPTCHA_MIN_SCORE`, `RECAPTCHA_ALLOWED_HOSTNAME` e `RECAPTCHA_ACTION`: configuram o reCAPTCHA v3 do formulário; mantenha os segredos somente no `.env` não versionado da produção.
 
 O arquivo `.env` não é versionado. Não coloque chaves secretas de SMTP/reCAPTCHA em `.env.example`, README ou arquivos de backup versionados.
+
+## Redes sociais no rodapé
+
+O bloco "Acompanhe a clínica" do rodapé mostra um botão para cada rede configurada no `.env`. A lógica fica em `src/Core/SocialLinks.php`.
+
+| Rede | Variável | Texto do botão |
+|---|---|---|
+| Instagram | `INSTAGRAM_URL` | Dicas e novidades |
+| WhatsApp | `SOCIAL_WHATSAPP` (número em `APP_WHATSAPP_NUMBER`) | Tire suas dúvidas |
+| Facebook | `FACEBOOK_URL` | Avisos e novidades |
+| TikTok | `TIKTOK_URL` | Vídeos curtos |
+| YouTube | `YOUTUBE_URL` | Vídeos e orientações |
+| LinkedIn | `LINKEDIN_URL` | Perfil profissional |
+| X | `X_URL` | Notícias e avisos |
+
+**Ligar e desligar**
+- A rede aparece quando a variável tem o endereço completo do perfil, com `https://` e caminho (ex.: `https://www.instagram.com/clinica/`).
+- Fica escondida quando a variável está vazia, tem só o domínio da rede, tem `#` ou um endereço de exemplo (`seu-perfil`, `example.com`, `exemplo.com`). Assim, um `.env` copiado do `.env.example` sem editar não mostra botões quebrados.
+- O WhatsApp aparece por padrão, sempre que houver número. `SOCIAL_WHATSAPP="false"` tira o botão só do rodapé; o botão flutuante do canto da tela continua. Qualquer outro valor (ou a linha ausente) mantém o botão.
+- A mudança vale no próximo carregamento da página; não há cache de configuração.
+
+**Outros efeitos**
+- Os endereços preenchidos também entram no `sameAs` dos dados estruturados (JSON-LD), que o Google usa para ligar o site aos perfis.
+- A ordem é sempre a da tabela.
+
+**Aparência**
+- Até 3 redes ficam numa linha, ao lado dos dados da clínica.
+- Com mais, os botões quebram em linhas de 3 no computador e ficam um embaixo do outro no celular.
+- Os ícones vêm do subconjunto do Bootstrap Icons. Ao incluir uma rede nova no código, rode `php scripts/build-icons-css.php` e depois `--check` (ver "Assets de CSS reduzidos").
 
 ## Execução Local
 
